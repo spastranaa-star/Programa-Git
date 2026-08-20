@@ -7,3 +7,6 @@ backend/bin/
 
 # Librerías descargadas localmente
 backend/lib/*.jar
+
+# Archivos generados por Maven
+target/
