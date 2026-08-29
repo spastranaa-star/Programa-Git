@@ -1,0 +1,113 @@
+:root {
+    --comfey-primary: #26A69A;
+    --comfey-primary-dark: #1E8E82;
+    --comfey-accent: #1E88E5;
+    --comfey-bg: #F4F6F8;
+    --comfey-card-bg: #FFFFFF;
+    --comfey-text: #222222;
+    --comfey-text-light: #666666;
+    --comfey-border: #DDDDDD;
+    --comfey-radius: 14px;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: var(--comfey-bg);
+    color: var(--comfey-text);
+    margin: 0;
+    padding: 0;
+}
+
+.comfey-header {
+    background: var(--comfey-primary);
+    color: white;
+    padding: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    font-size: 20px;
+    font-weight: bold;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+}
+
+.comfey-header img { height: 40px; }
+
+.comfey-contenedor {
+    width: 90%;
+    max-width: 500px;
+    margin: 30px auto;
+    background-color: var(--comfey-card-bg);
+    padding: 30px;
+    border-radius: var(--comfey-radius);
+    box-shadow: 0 4px 10px rgba(0,0,0,0.12);
+}
+
+.comfey-card {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    background: #F0FAF8;
+    border-radius: var(--comfey-radius);
+    padding: 16px;
+    margin: 20px auto;
+    max-width: 500px;
+}
+
+.comfey-card img { width: 90px; height: auto; flex-shrink: 0; }
+
+.comfey-hero { text-align: center; margin: 20px 0; }
+.comfey-hero img { max-width: 160px; }
+
+h1, h2 { text-align: center; color: var(--comfey-text); }
+
+label { display: block; margin-top: 15px; font-weight: bold; }
+
+input, select {
+    width: 100%;
+    padding: 10px;
+    margin-top: 6px;
+    border: 1px solid var(--comfey-border);
+    border-radius: 8px;
+}
+
+button, .btn {
+    width: 100%;
+    margin-top: 20px;
+    padding: 12px;
+    border: none;
+    border-radius: 20px;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: bold;
+}
+
+.btn-primary { background-color: var(--comfey-primary); color: white; }
+.btn-secondary { background-color: #E0E0E0; color: #222; }
+
+.comfey-enlace { text-align: center; margin-top: 18px; }
+.comfey-enlace a { color: var(--comfey-primary); font-weight: bold; text-decoration: none; }
+.comfey-enlace a:hover { text-decoration: underline; }
+
+.comfey-table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+.comfey-table th, .comfey-table td { border: 1px solid var(--comfey-border); padding: 10px; text-align: left; }
+.comfey-table th { background-color: var(--comfey-primary); color: white; }
+.comfey-table tr:nth-child(even) { background-color: #F5F5F5; }
+.comfey-tabla-contenedor { overflow-x: auto; }
+.comfey-acciones a { margin-right: 10px; color: var(--comfey-accent); text-decoration: none; font-weight: bold; }
+.comfey-acciones a:hover { text-decoration: underline; }
+.btn-link { display: block; text-align: center; text-decoration: none; }
+.comfey-error { color: #D32F2F; text-align: center; }
+
+.comfey-chat-body { display: flex; flex-direction: column; height: 100vh; margin: 0; }
+.comfey-header-fixed { background: var(--comfey-primary); color: white; padding: 16px; display: flex; align-items: center; justify-content: center; gap: 10px; font-size: 20px; font-weight: bold; box-shadow: 0 2px 4px rgba(0,0,0,0.15); }
+.comfey-header-fixed img { height: 40px; }
+#chat { flex: 1; overflow-y: auto; padding: 16px; display: flex; flex-direction: column; }
+.burbuja { max-width: 75%; padding: 12px 16px; margin-bottom: 10px; border-radius: 16px; line-height: 1.4; font-size: 15px; }
+.usuario { align-self: flex-end; background: var(--comfey-accent); color: white; border-bottom-right-radius: 4px; }
+.asistente { align-self: flex-start; background: white; color: #222; border: 1px solid var(--comfey-border); border-bottom-left-radius: 4px; }
+.comfey-chat-form { display: flex; padding: 12px; background: white; border-top: 1px solid var(--comfey-border); }
+#mensaje { flex: 1; padding: 12px; border-radius: 20px; border: 1px solid var(--comfey-border); font-size: 15px; }
+.comfey-chat-form button { margin-left: 8px; width: auto; margin-top: 0; padding: 0 20px; border-radius: 20px; background: var(--comfey-primary); color: white; }

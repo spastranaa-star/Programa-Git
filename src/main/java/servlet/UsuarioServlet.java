@@ -12,12 +12,6 @@ import jakarta.servlet.http.HttpServletResponse;
 import java.io.IOException;
 import java.util.List;
 
-/**
- * Controlador web para gestionar las operaciones de usuarios.
- *
- * Atiende las peticiones GET y POST y utiliza el parámetro
- * "accion" para determinar la operación que debe ejecutar.
- */
 @WebServlet("/usuarios")
 public class UsuarioServlet extends HttpServlet {
 
@@ -31,11 +25,6 @@ public class UsuarioServlet extends HttpServlet {
         usuarioDAO.crearTabla();
     }
 
-    /**
-     * Procesa las peticiones GET.
-     *
-     * Se utiliza para listar, editar y eliminar usuarios.
-     */
     @Override
     protected void doGet(
             HttpServletRequest request,
@@ -45,31 +34,16 @@ public class UsuarioServlet extends HttpServlet {
         String accion = request.getParameter("accion");
 
         if (accion == null || accion.equals("listar")) {
-
             listarUsuarios(request, response);
-
         } else if (accion.equals("editar")) {
-
             mostrarFormularioEditar(request, response);
-
         } else if (accion.equals("eliminar")) {
-
             eliminarUsuario(request, response);
-
         } else {
-
-            response.sendError(
-                    HttpServletResponse.SC_BAD_REQUEST,
-                    "Acción no válida"
-            );
+            response.sendError(HttpServletResponse.SC_BAD_REQUEST, "Accion no valida");
         }
     }
 
-    /**
-     * Procesa las peticiones POST.
-     *
-     * Se utiliza para guardar y actualizar usuarios.
-     */
     @Override
     protected void doPost(
             HttpServletRequest request,
@@ -81,41 +55,26 @@ public class UsuarioServlet extends HttpServlet {
         String accion = request.getParameter("accion");
 
         if ("guardar".equals(accion)) {
-
             guardarUsuario(request, response);
-
         } else if ("actualizar".equals(accion)) {
-
             actualizarUsuario(request, response);
-
+        } else if ("login".equals(accion)) {
+            procesarLogin(request, response);
         } else {
-
-            response.sendError(
-                    HttpServletResponse.SC_BAD_REQUEST,
-                    "Acción no válida"
-            );
+            response.sendError(HttpServletResponse.SC_BAD_REQUEST, "Accion no valida");
         }
     }
 
-    /**
-     * Lista todos los usuarios y los envía a listar.jsp.
-     */
     private void listarUsuarios(
             HttpServletRequest request,
             HttpServletResponse response)
             throws ServletException, IOException {
 
         List<Usuario> usuarios = usuarioDAO.listarUsuarios();
-
         request.setAttribute("usuarios", usuarios);
-
-        request.getRequestDispatcher("/listar.jsp")
-                .forward(request, response);
+        request.getRequestDispatcher("/listar.jsp").forward(request, response);
     }
 
-    /**
-     * Guarda un nuevo usuario.
-     */
     private void guardarUsuario(
             HttpServletRequest request,
             HttpServletResponse response)
@@ -126,23 +85,13 @@ public class UsuarioServlet extends HttpServlet {
         String contrasena = request.getParameter("contrasena");
         String tipoUsuario = request.getParameter("tipoUsuario");
 
-        Usuario usuario = new Usuario(
-                nombre,
-                correo,
-                contrasena,
-                tipoUsuario
-        );
+        Usuario usuario = new Usuario(nombre, correo, contrasena, tipoUsuario);
 
         usuarioDAO.registrarUsuario(usuario);
 
-        response.sendRedirect(
-                request.getContextPath() + "/usuarios?accion=listar"
-        );
+        response.sendRedirect(request.getContextPath() + "/login.jsp");
     }
 
-    /**
-     * Muestra los datos del usuario seleccionado en editar.jsp.
-     */
     private void mostrarFormularioEditar(
             HttpServletRequest request,
             HttpServletResponse response)
@@ -151,10 +100,7 @@ public class UsuarioServlet extends HttpServlet {
         String idParametro = request.getParameter("id");
 
         if (idParametro == null) {
-            response.sendError(
-                    HttpServletResponse.SC_BAD_REQUEST,
-                    "Debe proporcionar el ID del usuario"
-            );
+            response.sendError(HttpServletResponse.SC_BAD_REQUEST, "Debe proporcionar el ID del usuario");
             return;
         }
 
@@ -165,7 +111,6 @@ public class UsuarioServlet extends HttpServlet {
         Usuario usuarioEncontrado = null;
 
         for (Usuario usuario : usuarios) {
-
             if (usuario.getId() == id) {
                 usuarioEncontrado = usuario;
                 break;
@@ -173,56 +118,33 @@ public class UsuarioServlet extends HttpServlet {
         }
 
         if (usuarioEncontrado == null) {
-
-            response.sendError(
-                    HttpServletResponse.SC_NOT_FOUND,
-                    "Usuario no encontrado"
-            );
-
+            response.sendError(HttpServletResponse.SC_NOT_FOUND, "Usuario no encontrado");
             return;
         }
 
         request.setAttribute("usuario", usuarioEncontrado);
-
-        request.getRequestDispatcher("/editar.jsp")
-                .forward(request, response);
+        request.getRequestDispatcher("/editar.jsp").forward(request, response);
     }
 
-    /**
-     * Actualiza los datos del usuario.
-     */
     private void actualizarUsuario(
             HttpServletRequest request,
             HttpServletResponse response)
             throws IOException {
 
-        int id = Integer.parseInt(
-                request.getParameter("id")
-        );
+        int id = Integer.parseInt(request.getParameter("id"));
 
         String nombre = request.getParameter("nombre");
         String correo = request.getParameter("correo");
         String contrasena = request.getParameter("contrasena");
         String tipoUsuario = request.getParameter("tipoUsuario");
 
-        Usuario usuario = new Usuario(
-                id,
-                nombre,
-                correo,
-                contrasena,
-                tipoUsuario
-        );
+        Usuario usuario = new Usuario(id, nombre, correo, contrasena, tipoUsuario);
 
         usuarioDAO.actualizarUsuario(usuario);
 
-        response.sendRedirect(
-                request.getContextPath() + "/usuarios?accion=listar"
-        );
+        response.sendRedirect(request.getContextPath() + "/usuarios?accion=listar");
     }
 
-    /**
-     * Elimina un usuario.
-     */
     private void eliminarUsuario(
             HttpServletRequest request,
             HttpServletResponse response)
@@ -231,10 +153,7 @@ public class UsuarioServlet extends HttpServlet {
         String idParametro = request.getParameter("id");
 
         if (idParametro == null) {
-            response.sendError(
-                    HttpServletResponse.SC_BAD_REQUEST,
-                    "Debe proporcionar el ID del usuario"
-            );
+            response.sendError(HttpServletResponse.SC_BAD_REQUEST, "Debe proporcionar el ID del usuario");
             return;
         }
 
@@ -242,8 +161,25 @@ public class UsuarioServlet extends HttpServlet {
 
         usuarioDAO.eliminarUsuario(id);
 
-        response.sendRedirect(
-                request.getContextPath() + "/usuarios?accion=listar"
-        );
+        response.sendRedirect(request.getContextPath() + "/usuarios?accion=listar");
+    }
+
+    private void procesarLogin(
+            HttpServletRequest request,
+            HttpServletResponse response)
+            throws IOException {
+
+        String correo = request.getParameter("correo");
+        String contrasena = request.getParameter("contrasena");
+
+        System.out.println("LOGIN INTENTO -> correo: [" + correo + "] contrasena: [" + contrasena + "]");
+
+        Usuario usuario = usuarioDAO.validarLogin(correo, contrasena);
+
+        if (usuario != null) {
+            response.sendRedirect(request.getContextPath() + "/chat.jsp?idUsuario=" + usuario.getId());
+        } else {
+            response.sendRedirect(request.getContextPath() + "/error.jsp");
+        }
     }
 }

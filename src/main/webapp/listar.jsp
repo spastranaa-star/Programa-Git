@@ -10,81 +10,22 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>COMFEY - Usuarios registrados</title>
+    <link rel="stylesheet" href="${pageContext.request.contextPath}/css/comfey.css">
 
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            background-color: #f4f6f8;
-            margin: 0;
-            padding: 20px;
-        }
-
-        .contenedor {
-            width: 95%;
-            max-width: 1000px;
-            margin: 30px auto;
-            background-color: white;
-            padding: 25px;
-            border-radius: 10px;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.15);
-        }
-
-        h1 {
-            text-align: center;
-        }
-
-        .tabla-contenedor {
-            overflow-x: auto;
-        }
-
-        table {
-            width: 100%;
-            border-collapse: collapse;
-            margin-top: 25px;
-        }
-
-        th,
-        td {
-            border: 1px solid #ddd;
-            padding: 10px;
-            text-align: left;
-        }
-
-        th {
-            background-color: #333;
-            color: white;
-        }
-
-        tr:nth-child(even) {
-            background-color: #f5f5f5;
-        }
-
-        .acciones a {
-            margin-right: 8px;
-            text-decoration: none;
-        }
-
-        .nuevo {
-            display: inline-block;
-            margin-top: 20px;
-            padding: 10px 15px;
-            background-color: #333;
-            color: white;
-            text-decoration: none;
-            border-radius: 5px;
-        }
-    </style>
 </head>
 
 <body>
 
-<div class="contenedor">
+<div class="comfey-contenedor" style="max-width:1000px;">
+    <div class="comfey-header" style="border-radius:14px 14px 0 0; margin:-30px -30px 20px -30px;">
+        <img src="${pageContext.request.contextPath}/img/logo-comfey.png" alt="Logo COMFEY" style="height:40px;">
+    </div>
 
     <h1>Usuarios registrados</h1>
 
-    <div class="tabla-contenedor">
+    <div class="comfey-tabla-contenedor">
 
-        <table>
+        <table class="comfey-table">
 
             <thead>
 
@@ -127,7 +68,7 @@
                     <%= usuario.getTipoUsuario() %>
                 </td>
 
-                <td class="acciones">
+                <td class="comfey-acciones">
 
                     <a href="${pageContext.request.contextPath}/usuarios?accion=editar&id=<%= usuario.getId() %>">
                         Editar
@@ -167,7 +108,7 @@
     </div>
 
     <a
-        class="nuevo"
+        class="btn btn-primary btn-link" style="display:inline-block; width:auto; padding:10px 20px;"
         href="${pageContext.request.contextPath}/index.jsp">
         Registrar nuevo usuario
     </a>

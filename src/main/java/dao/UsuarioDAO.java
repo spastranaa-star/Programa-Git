@@ -161,4 +161,43 @@ public class UsuarioDAO {
             e.printStackTrace();
         }
     }
+
+    /**
+     * LOGIN: busca un usuario por correo y contraseña.
+     * Devuelve el usuario si las credenciales son correctas, o null si no.
+     */
+    public Usuario validarLogin(String correo, String contrasena) {
+
+        String sql = """
+                SELECT id, nombre, correo, contrasena, tipo_usuario
+                FROM usuarios
+                WHERE correo = ? AND contrasena = ?
+                """;
+
+        try (Connection conexion = ConexionBD.conectar();
+             PreparedStatement sentencia = conexion.prepareStatement(sql)) {
+
+            sentencia.setString(1, correo);
+            sentencia.setString(2, contrasena);
+
+            try (ResultSet resultado = sentencia.executeQuery()) {
+
+                if (resultado.next()) {
+                    return new Usuario(
+                            resultado.getInt("id"),
+                            resultado.getString("nombre"),
+                            resultado.getString("correo"),
+                            resultado.getString("contrasena"),
+                            resultado.getString("tipo_usuario")
+                    );
+                }
+            }
+
+        } catch (SQLException e) {
+            System.out.println("Error al validar el login.");
+            e.printStackTrace();
+        }
+
+        return null;
+    }
 }

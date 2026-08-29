@@ -8,73 +8,22 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>COMFEY - Registro de usuario</title>
+    <link rel="stylesheet" href="${pageContext.request.contextPath}/css/comfey.css">
 
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            background-color: #f4f6f8;
-            margin: 0;
-            padding: 0;
-        }
-
-        .contenedor {
-            width: 90%;
-            max-width: 500px;
-            margin: 50px auto;
-            background-color: white;
-            padding: 30px;
-            border-radius: 10px;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.15);
-        }
-
-        h1 {
-            text-align: center;
-            margin-bottom: 25px;
-        }
-
-        label {
-            display: block;
-            margin-top: 15px;
-            font-weight: bold;
-        }
-
-        input,
-        select {
-            width: 100%;
-            padding: 10px;
-            margin-top: 6px;
-            box-sizing: border-box;
-            border: 1px solid #ccc;
-            border-radius: 5px;
-        }
-
-        button {
-            width: 100%;
-            margin-top: 25px;
-            padding: 12px;
-            border: none;
-            border-radius: 5px;
-            cursor: pointer;
-            font-size: 16px;
-        }
-
-        .btn-registrar {
-            background-color: #333;
-            color: white;
-        }
-
-        .btn-listar {
-            background-color: #ddd;
-            color: #222;
-        }
-    </style>
 </head>
 
 <body>
 
-<div class="contenedor">
+<div class="comfey-contenedor">
 
-    <h1>Registro de usuario</h1>
+    <div class="comfey-hero">
+    <img src="${pageContext.request.contextPath}/img/logo-comfey.png" alt="Logo COMFEY" style="max-width:180px;">
+</div>
+<div class="comfey-card">
+    <img src="${pageContext.request.contextPath}/img/comfey-mascota-circulo.png" alt="Mascota Comfey">
+    <img src="${pageContext.request.contextPath}/img/comfey-tarjeta-descripcion.png" alt="Descripción Comfey" style="width:100%;">
+</div>
+<h1>Registro de usuario</h1>
 
     <form action="${pageContext.request.contextPath}/usuarios"
           method="post">
@@ -134,11 +83,16 @@
 
         <button
             type="submit"
-            class="btn-registrar">
+            class="btn btn-primary">
             Registrar usuario
         </button>
 
     </form>
+
+    <div class="comfey-enlace">
+        ¿Ya tienes cuenta?
+        <a href="${pageContext.request.contextPath}/login.jsp">Inicia sesión aquí</a>
+    </div>
 
     <form action="${pageContext.request.contextPath}/usuarios"
           method="get">
@@ -147,7 +101,7 @@
 
         <button
             type="submit"
-            class="btn-listar">
+            class="btn btn-secondary">
             Ver usuarios registrados
         </button>
 

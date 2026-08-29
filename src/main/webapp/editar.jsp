@@ -16,112 +16,17 @@
           content="width=device-width, initial-scale=1.0">
 
     <title>COMFEY - Editar usuario</title>
+    <link rel="stylesheet" href="${pageContext.request.contextPath}/css/comfey.css">
 
-    <style>
-
-        body {
-            font-family: Arial, sans-serif;
-            background-color: #f4f6f8;
-            margin: 0;
-            padding: 0;
-        }
-
-        .contenedor {
-
-            width: 90%;
-            max-width: 500px;
-
-            margin: 50px auto;
-
-            background-color: white;
-
-            padding: 30px;
-
-            border-radius: 10px;
-
-            box-shadow: 0 4px 10px rgba(0,0,0,0.15);
-        }
-
-        h1 {
-            text-align: center;
-            margin-bottom: 25px;
-        }
-
-        label {
-
-            display: block;
-
-            margin-top: 15px;
-
-            font-weight: bold;
-        }
-
-        input,
-        select {
-
-            width: 100%;
-
-            padding: 10px;
-
-            margin-top: 6px;
-
-            box-sizing: border-box;
-
-            border: 1px solid #ccc;
-
-            border-radius: 5px;
-        }
-
-        button {
-
-            width: 100%;
-
-            margin-top: 25px;
-
-            padding: 12px;
-
-            border: none;
-
-            border-radius: 5px;
-
-            cursor: pointer;
-
-            font-size: 16px;
-        }
-
-        .btn-actualizar {
-
-            background-color: #333;
-
-            color: white;
-        }
-
-        .btn-volver {
-
-            display: block;
-
-            margin-top: 15px;
-
-            padding: 12px;
-
-            text-align: center;
-
-            background-color: #ddd;
-
-            color: #222;
-
-            text-decoration: none;
-
-            border-radius: 5px;
-        }
-
-    </style>
 
 </head>
 
 <body>
 
-<div class="contenedor">
+<div class="comfey-contenedor">
+    <div class="comfey-header" style="border-radius:14px 14px 0 0; margin:-30px -30px 20px -30px;">
+        <img src="${pageContext.request.contextPath}/img/logo-comfey.png" alt="Logo COMFEY" style="height:40px;">
+    </div>
 
     <h1>Editar usuario</h1>
 
@@ -216,7 +121,7 @@
 
         <button
             type="submit"
-            class="btn-actualizar">
+            class="btn btn-primary">
 
             Actualizar usuario
 
@@ -226,7 +131,7 @@
 
 
     <a
-        class="btn-volver"
+        class="btn btn-secondary btn-link"
         href="${pageContext.request.contextPath}/usuarios?accion=listar">
 
         Volver al listado
