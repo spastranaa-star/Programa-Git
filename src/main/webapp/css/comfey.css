@@ -111,3 +111,929 @@ button, .btn {
 .comfey-chat-form { display: flex; padding: 12px; background: white; border-top: 1px solid var(--comfey-border); }
 #mensaje { flex: 1; padding: 12px; border-radius: 20px; border: 1px solid var(--comfey-border); font-size: 15px; }
 .comfey-chat-form button { margin-left: 8px; width: auto; margin-top: 0; padding: 0 20px; border-radius: 20px; background: var(--comfey-primary); color: white; }
+
+/* =====================================================
+   MEJORAS VISUALES COMFEY
+   Se conserva el diseño original de formularios y botones
+   ===================================================== */
+
+/* LOGIN: mascota superior más grande */
+.comfey-login-mascota {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 15px auto 20px;
+}
+
+.comfey-login-mascota img {
+    width: 130px;
+    max-width: 55vw;
+    height: auto;
+}
+
+
+/* REGISTRO: imágenes centradas correctamente */
+.comfey-card {
+    justify-content: center;
+    align-items: center;
+}
+
+.comfey-card img {
+    display: block;
+}
+
+/* Mascota del registro */
+.comfey-card img:first-child {
+    width: 110px;
+}
+
+/* Tarjeta descriptiva */
+.comfey-card img:last-child {
+    width: 100%;
+    max-width: 280px;
+}
+
+
+/* CHAT: mascota del encabezado más visible */
+.comfey-header-fixed img {
+    height: 58px;
+    width: auto;
+}
+
+
+/* CHAT: pequeño espacio visual para la mascota del asistente */
+.asistente {
+    position: relative;
+}
+
+
+/* =========================================================
+   AJUSTE FINAL EXCLUSIVO - PÁGINA DE REGISTRO COMFEY
+   No modifica login, chat, campos ni botones.
+   ========================================================= */
+
+.comfey-registro-contenedor {
+    width: 92%;
+    max-width: 520px;
+    margin: 28px auto;
+}
+
+/* Bloque superior con mascota + tarjeta descriptiva */
+.comfey-registro-presentacion,
+.comfey-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+    max-width: 440px;
+
+    margin: 0 auto 24px;
+    padding: 18px;
+
+    text-align: center;
+}
+
+/* Mascota: tamaño equilibrado */
+.comfey-registro-presentacion img:first-child,
+.comfey-card img:first-child {
+    width: 120px !important;
+    max-width: 120px !important;
+    height: auto !important;
+
+    margin: 0 auto 14px !important;
+
+    display: block;
+    flex-shrink: 0;
+}
+
+/* Imagen descriptiva debajo de la mascota */
+.comfey-registro-presentacion img:last-child,
+.comfey-card img:last-child {
+    width: 100% !important;
+    max-width: 330px !important;
+    height: auto !important;
+
+    display: block;
+
+    margin: 0 auto !important;
+
+    object-fit: contain;
+}
+
+/* En pantallas pequeñas */
+@media (max-width: 480px) {
+
+    .comfey-registro-presentacion img:first-child,
+    .comfey-card img:first-child {
+        width: 105px !important;
+        max-width: 105px !important;
+    }
+
+    .comfey-registro-presentacion img:last-child,
+    .comfey-card img:last-child {
+        max-width: 290px !important;
+    }
+
+}
+
+/* =====================================================
+   AJUSTE FINAL - PÁGINA DE REGISTRO COMFEY
+   Solo centra la mascota y elimina problemas visuales.
+   ===================================================== */
+
+.comfey-registro-presentacion {
+    text-align: center !important;
+    width: 100% !important;
+    margin: 0 auto 20px auto !important;
+}
+
+.comfey-registro-mascota,
+.comfey-card img:first-child {
+    display: block !important;
+    width: 120px !important;
+    max-width: 120px !important;
+    height: auto !important;
+    margin: 0 auto 15px auto !important;
+}
+
+/* Si queda la tarjeta contenedora, centrar todo */
+.comfey-card {
+    justify-content: center !important;
+    text-align: center !important;
+}
+
+/* =========================================
+   TARJETA DE PRESENTACIÓN DE COMFEY EN CHAT
+   ========================================= */
+
+.comfey-presentacion-chat {
+    align-self: flex-start;
+    max-width: 260px;
+    margin: 8px 0 18px 0;
+    padding: 8px;
+    background: #FFFFFF;
+    border-radius: 18px;
+    border: 1px solid var(--comfey-border);
+    box-shadow: 0 5px 14px rgba(31, 70, 80, 0.12);
+}
+
+.comfey-presentacion-chat img {
+    display: block;
+    width: 100%;
+    max-width: 240px;
+    height: auto;
+    border-radius: 12px;
+}
+
+/* =========================================
+   TARJETA DE PRESENTACIÓN DE COMFEY EN CHAT
+   ========================================= */
+
+.comfey-presentacion-chat {
+    align-self: flex-start;
+    max-width: 260px;
+    margin: 8px 0 18px 0;
+    padding: 8px;
+    background: #FFFFFF;
+    border-radius: 18px;
+    border: 1px solid var(--comfey-border);
+    box-shadow: 0 5px 14px rgba(31, 70, 80, 0.12);
+}
+
+.comfey-presentacion-chat img {
+    display: block;
+    width: 100%;
+    max-width: 240px;
+    height: auto;
+    border-radius: 12px;
+}
+
+
+/* =========================================================
+   CORRECCIÓN FINAL - PRESENTACIÓN PÁGINA DE REGISTRO
+   Solo afecta la mascota y la tarjeta descriptiva.
+   No modifica campos, botones ni chat.
+   ========================================================= */
+
+.comfey-presentacion {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    gap: 12px;
+
+    margin: 10px auto 22px auto;
+    text-align: center;
+}
+
+/* Mascota circular */
+.comfey-presentacion-mascota {
+    display: block !important;
+
+    width: 115px !important;
+    max-width: 115px !important;
+    height: auto !important;
+
+    margin: 0 auto !important;
+
+    flex: none !important;
+}
+
+/* Tarjeta con el texto de COMFEY */
+.comfey-presentacion-descripcion {
+    display: block !important;
+
+    width: 100% !important;
+    max-width: 300px !important;
+    height: auto !important;
+
+    margin: 0 auto !important;
+
+    object-fit: contain !important;
+
+    flex: none !important;
+}
+
+/* Ajuste para pantallas pequeñas */
+@media (max-width: 480px) {
+
+    .comfey-presentacion-mascota {
+        width: 105px !important;
+        max-width: 105px !important;
+    }
+
+    .comfey-presentacion-descripcion {
+        width: 92% !important;
+        max-width: 280px !important;
+    }
+
+}
+
+
+/* =========================================================
+   TARJETA DE PRESENTACIÓN DE COMFEY DENTRO DEL CHAT
+   ========================================================= */
+
+.comfey-presentacion-chat {
+    align-self: flex-start !important;
+
+    width: auto !important;
+    max-width: 290px !important;
+
+    margin: 8px 0 16px 0 !important;
+    padding: 8px !important;
+
+    background: #FFFFFF !important;
+
+    border: 1px solid var(--comfey-border) !important;
+    border-radius: 18px !important;
+
+    box-shadow: 0 5px 14px rgba(31, 70, 80, 0.12) !important;
+
+    overflow: hidden !important;
+}
+
+.comfey-presentacion-chat img {
+    display: block !important;
+
+    width: 100% !important;
+    max-width: 270px !important;
+
+    height: auto !important;
+
+    margin: 0 auto !important;
+
+    border-radius: 12px !important;
+}
+
+@media (max-width: 480px) {
+
+    .comfey-presentacion-chat {
+        max-width: 85% !important;
+    }
+
+}
+
+/* =====================================================
+   TARJETA DE PRESENTACIÓN COMO BURBUJA DEL CHAT
+   ===================================================== */
+
+.mensaje-comfey .avatar-comfey {
+    width: 115px !important;
+    height: auto !important;
+    max-height: none !important;
+
+    object-fit: contain !important;
+
+    border-radius: 14px !important;
+
+    flex-shrink: 0 !important;
+
+    margin-top: 2px !important;
+}
+
+@media (max-width: 480px) {
+    .mensaje-comfey .avatar-comfey {
+        width: 95px !important;
+    }
+}
+
+
+/* =====================================================
+   DASHBOARD - MENÚ PRINCIPAL COMFEY
+===================================================== */
+
+.comfey-dashboard-body {
+    margin: 0;
+    min-height: 100vh;
+    background: #f4f8fb;
+    font-family: Arial, sans-serif;
+}
+
+
+.comfey-dashboard-header {
+    background: var(--comfey-primary);
+    color: white;
+    padding: 18px 25px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.12);
+}
+
+
+.comfey-dashboard-brand {
+    max-width: 1100px;
+    margin: auto;
+
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+
+.comfey-dashboard-brand img {
+    width: 60px;
+    height: 60px;
+    object-fit: contain;
+}
+
+
+.comfey-dashboard-brand h1 {
+    color: white;
+    text-align: left;
+    margin: 0;
+    font-size: 26px;
+}
+
+
+.comfey-dashboard-brand p {
+    margin: 3px 0 0;
+    font-size: 14px;
+}
+
+
+.comfey-dashboard {
+    max-width: 1100px;
+    margin: auto;
+    padding: 35px 20px 50px;
+}
+
+
+.comfey-dashboard-bienvenida {
+    background: white;
+    border-radius: 18px;
+    padding: 28px;
+    margin-bottom: 30px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+    text-align: center;
+}
+
+
+.comfey-dashboard-bienvenida h2 {
+    margin-top: 0;
+    color: var(--comfey-primary);
+}
+
+
+.comfey-dashboard-bienvenida p {
+    max-width: 750px;
+    margin: 15px auto 0;
+    line-height: 1.6;
+}
+
+
+.comfey-dashboard-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(auto-fit, minmax(240px, 1fr));
+
+    gap: 22px;
+}
+
+
+.comfey-menu-card {
+    background: white;
+
+    border-radius: 18px;
+
+    padding: 28px 22px;
+
+    text-decoration: none;
+
+    color: inherit;
+
+    text-align: center;
+
+    box-shadow:
+        0 4px 14px rgba(0,0,0,0.08);
+
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+
+.comfey-menu-card:hover {
+    transform: translateY(-5px);
+
+    box-shadow:
+        0 8px 22px rgba(0,0,0,0.15);
+}
+
+
+.comfey-menu-icono {
+    font-size: 42px;
+    margin-bottom: 12px;
+}
+
+
+.comfey-menu-card h3 {
+    margin: 10px 0;
+
+    color: var(--comfey-primary);
+
+    font-size: 20px;
+}
+
+
+.comfey-menu-card p {
+    margin: 0;
+
+    line-height: 1.5;
+
+    color: #555;
+}
+
+
+.comfey-dashboard-salir {
+    max-width: 300px;
+
+    margin: 35px auto 0;
+
+    text-align: center;
+}
+
+
+.comfey-dashboard-salir .btn {
+    display: block;
+
+    text-decoration: none;
+
+    box-sizing: border-box;
+}
+
+
+@media (max-width: 600px) {
+
+    .comfey-dashboard {
+        padding: 25px 15px;
+    }
+
+
+    .comfey-dashboard-header {
+        padding: 15px;
+    }
+
+
+    .comfey-dashboard-brand h1 {
+        font-size: 22px;
+    }
+
+
+    .comfey-dashboard-brand img {
+        width: 50px;
+        height: 50px;
+    }
+
+}
+
+
+/* =========================================
+   PANELES COMFEY - PACIENTE, MÉDICO Y ADMIN
+   ========================================= */
+
+.comfey-panel-body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #f4f8ff, #eef7f6);
+    color: #1f2937;
+}
+
+
+/* HEADER */
+
+.comfey-panel-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    padding: 18px 7%;
+
+    background: rgba(255, 255, 255, 0.96);
+
+    border-bottom: 1px solid #e5e7eb;
+
+    position: sticky;
+    top: 0;
+
+    z-index: 100;
+}
+
+
+.comfey-panel-marca {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+
+.comfey-panel-marca img {
+    width: 58px;
+    height: 58px;
+    object-fit: contain;
+}
+
+
+.comfey-panel-marca h1 {
+    margin: 0;
+    font-size: 24px;
+    color: #2563eb;
+}
+
+
+.comfey-panel-marca p {
+    margin: 3px 0 0;
+    color: #6b7280;
+    font-size: 14px;
+}
+
+
+/* BOTÓN SALIR */
+
+.comfey-btn-salir {
+    text-decoration: none;
+
+    padding: 11px 18px;
+
+    border-radius: 12px;
+
+    background: #f3f4f6;
+
+    color: #374151;
+
+    font-weight: bold;
+
+    transition: 0.25s;
+}
+
+
+.comfey-btn-salir:hover {
+    transform: translateY(-2px);
+
+    background: #e5e7eb;
+}
+
+
+/* CONTENIDO PRINCIPAL */
+
+.comfey-panel-principal {
+    width: min(1200px, 88%);
+    margin: auto;
+
+    padding: 55px 0 70px;
+}
+
+
+/* BIENVENIDA */
+
+.comfey-panel-bienvenida {
+    max-width: 780px;
+
+    margin: 0 auto 45px;
+
+    text-align: center;
+}
+
+
+.comfey-rol-badge {
+    display: inline-block;
+
+    padding: 9px 16px;
+
+    margin-bottom: 18px;
+
+    border-radius: 50px;
+
+    background: #dbeafe;
+
+    color: #2563eb;
+
+    font-size: 13px;
+
+    font-weight: bold;
+
+    letter-spacing: 0.5px;
+}
+
+
+.comfey-panel-bienvenida h2 {
+    margin: 0 0 15px;
+
+    font-size: clamp(30px, 5vw, 44px);
+
+    color: #1e3a8a;
+}
+
+
+.comfey-panel-bienvenida p {
+    margin: 0;
+
+    line-height: 1.7;
+
+    font-size: 17px;
+
+    color: #6b7280;
+}
+
+
+/* GRID DE OPCIONES */
+
+.comfey-panel-opciones {
+    display: grid;
+
+    grid-template-columns:
+        repeat(auto-fit, minmax(260px, 1fr));
+
+    gap: 24px;
+}
+
+
+/* TARJETAS */
+
+.comfey-opcion-card {
+    position: relative;
+
+    display: flex;
+    flex-direction: column;
+
+    min-height: 210px;
+
+    padding: 28px;
+
+    box-sizing: border-box;
+
+    text-decoration: none;
+
+    background: #ffffff;
+
+    border-radius: 22px;
+
+    border: 1px solid #e5e7eb;
+
+    box-shadow:
+        0 10px 30px rgba(0, 0, 0, 0.06);
+
+    color: inherit;
+
+    overflow: hidden;
+
+    transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease,
+        border-color 0.25s ease;
+}
+
+
+.comfey-opcion-card:hover {
+    transform: translateY(-8px);
+
+    border-color: #93c5fd;
+
+    box-shadow:
+        0 20px 40px rgba(37, 99, 235, 0.16);
+}
+
+
+/* ICONOS */
+
+.comfey-opcion-icono {
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    width: 62px;
+    height: 62px;
+
+    margin-bottom: 20px;
+
+    border-radius: 18px;
+
+    background: linear-gradient(
+        135deg,
+        #dbeafe,
+        #e0f2fe
+    );
+
+    font-size: 30px;
+}
+
+
+.comfey-opcion-card h2 {
+    margin: 0 0 12px;
+
+    color: #1e3a8a;
+
+    font-size: 21px;
+}
+
+
+.comfey-opcion-card p {
+    margin: 0;
+
+    color: #6b7280;
+
+    line-height: 1.6;
+
+    font-size: 15px;
+}
+
+
+/* FLECHA */
+
+.comfey-card-arrow {
+    position: absolute;
+
+    right: 25px;
+    bottom: 22px;
+
+    font-size: 24px;
+
+    color: #2563eb;
+
+    transition: transform 0.25s ease;
+}
+
+
+.comfey-opcion-card:hover .comfey-card-arrow {
+    transform: translateX(7px);
+}
+
+
+/* FOOTER */
+
+.comfey-panel-footer {
+    padding: 28px;
+
+    text-align: center;
+
+    background: #ffffff;
+
+    border-top: 1px solid #e5e7eb;
+
+    color: #6b7280;
+}
+
+
+/* RESPONSIVE */
+
+@media (max-width: 650px) {
+
+    .comfey-panel-header {
+        padding: 15px 5%;
+    }
+
+    .comfey-panel-marca img {
+        width: 45px;
+        height: 45px;
+    }
+
+    .comfey-panel-marca h1 {
+        font-size: 20px;
+    }
+
+    .comfey-panel-marca p {
+        font-size: 12px;
+    }
+
+    .comfey-btn-salir {
+        padding: 9px 12px;
+        font-size: 13px;
+    }
+
+    .comfey-panel-principal {
+        width: 90%;
+        padding-top: 40px;
+    }
+
+    .comfey-panel-opciones {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+
+/* =========================================
+   HISTORIAL DE CONVERSACIONES
+   ========================================= */
+
+.comfey-historial-lista {
+    max-width: 900px;
+    margin: auto;
+}
+
+.comfey-historial-card {
+    background: white;
+    border-radius: 20px;
+    padding: 25px;
+    margin-bottom: 25px;
+    border: 1px solid #e5e7eb;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.06);
+}
+
+.comfey-historial-fecha {
+    font-size: 13px;
+    color: #6b7280;
+    margin-bottom: 20px;
+}
+
+.comfey-historial-mensaje {
+    padding: 18px;
+    border-radius: 15px;
+    margin-top: 15px;
+}
+
+.comfey-historial-mensaje strong {
+    display: block;
+    margin-bottom: 8px;
+}
+
+.comfey-historial-mensaje p {
+    margin: 0;
+    line-height: 1.6;
+}
+
+.comfey-historial-mensaje.usuario {
+    background: #eff6ff;
+}
+
+.comfey-historial-mensaje.asistente {
+    background: #f0fdf4;
+}
+
+.comfey-historial-vacio {
+    background: white;
+    border-radius: 25px;
+    padding: 55px 30px;
+    text-align: center;
+    border: 1px solid #e5e7eb;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.06);
+}
+
+.comfey-historial-icono {
+    font-size: 60px;
+    margin-bottom: 15px;
+}
+
+.comfey-historial-vacio h2 {
+    color: #1e3a8a;
+}
+
+.comfey-historial-vacio p {
+    color: #6b7280;
+    margin-bottom: 25px;
+}
+
+.comfey-historial-boton {
+    display: inline-block;
+    padding: 13px 22px;
+    background: #2563eb;
+    color: white;
+    text-decoration: none;
+    border-radius: 12px;
+    font-weight: bold;
+}

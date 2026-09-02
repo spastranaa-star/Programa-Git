@@ -35,12 +35,18 @@ public class UsuarioServlet extends HttpServlet {
 
         if (accion == null || accion.equals("listar")) {
             listarUsuarios(request, response);
+
         } else if (accion.equals("editar")) {
             mostrarFormularioEditar(request, response);
+
         } else if (accion.equals("eliminar")) {
             eliminarUsuario(request, response);
+
         } else {
-            response.sendError(HttpServletResponse.SC_BAD_REQUEST, "Accion no valida");
+            response.sendError(
+                    HttpServletResponse.SC_BAD_REQUEST,
+                    "Accion no valida"
+            );
         }
     }
 
@@ -56,12 +62,18 @@ public class UsuarioServlet extends HttpServlet {
 
         if ("guardar".equals(accion)) {
             guardarUsuario(request, response);
+
         } else if ("actualizar".equals(accion)) {
             actualizarUsuario(request, response);
+
         } else if ("login".equals(accion)) {
             procesarLogin(request, response);
+
         } else {
-            response.sendError(HttpServletResponse.SC_BAD_REQUEST, "Accion no valida");
+            response.sendError(
+                    HttpServletResponse.SC_BAD_REQUEST,
+                    "Accion no valida"
+            );
         }
     }
 
@@ -71,8 +83,11 @@ public class UsuarioServlet extends HttpServlet {
             throws ServletException, IOException {
 
         List<Usuario> usuarios = usuarioDAO.listarUsuarios();
+
         request.setAttribute("usuarios", usuarios);
-        request.getRequestDispatcher("/listar.jsp").forward(request, response);
+
+        request.getRequestDispatcher("/listar.jsp")
+                .forward(request, response);
     }
 
     private void guardarUsuario(
@@ -85,11 +100,18 @@ public class UsuarioServlet extends HttpServlet {
         String contrasena = request.getParameter("contrasena");
         String tipoUsuario = request.getParameter("tipoUsuario");
 
-        Usuario usuario = new Usuario(nombre, correo, contrasena, tipoUsuario);
+        Usuario usuario = new Usuario(
+                nombre,
+                correo,
+                contrasena,
+                tipoUsuario
+        );
 
         usuarioDAO.registrarUsuario(usuario);
 
-        response.sendRedirect(request.getContextPath() + "/login.jsp");
+        response.sendRedirect(
+                request.getContextPath() + "/login.jsp"
+        );
     }
 
     private void mostrarFormularioEditar(
@@ -100,7 +122,12 @@ public class UsuarioServlet extends HttpServlet {
         String idParametro = request.getParameter("id");
 
         if (idParametro == null) {
-            response.sendError(HttpServletResponse.SC_BAD_REQUEST, "Debe proporcionar el ID del usuario");
+
+            response.sendError(
+                    HttpServletResponse.SC_BAD_REQUEST,
+                    "Debe proporcionar el ID del usuario"
+            );
+
             return;
         }
 
@@ -111,19 +138,32 @@ public class UsuarioServlet extends HttpServlet {
         Usuario usuarioEncontrado = null;
 
         for (Usuario usuario : usuarios) {
+
             if (usuario.getId() == id) {
+
                 usuarioEncontrado = usuario;
+
                 break;
             }
         }
 
         if (usuarioEncontrado == null) {
-            response.sendError(HttpServletResponse.SC_NOT_FOUND, "Usuario no encontrado");
+
+            response.sendError(
+                    HttpServletResponse.SC_NOT_FOUND,
+                    "Usuario no encontrado"
+            );
+
             return;
         }
 
-        request.setAttribute("usuario", usuarioEncontrado);
-        request.getRequestDispatcher("/editar.jsp").forward(request, response);
+        request.setAttribute(
+                "usuario",
+                usuarioEncontrado
+        );
+
+        request.getRequestDispatcher("/editar.jsp")
+                .forward(request, response);
     }
 
     private void actualizarUsuario(
@@ -131,18 +171,29 @@ public class UsuarioServlet extends HttpServlet {
             HttpServletResponse response)
             throws IOException {
 
-        int id = Integer.parseInt(request.getParameter("id"));
+        int id = Integer.parseInt(
+                request.getParameter("id")
+        );
 
         String nombre = request.getParameter("nombre");
         String correo = request.getParameter("correo");
         String contrasena = request.getParameter("contrasena");
         String tipoUsuario = request.getParameter("tipoUsuario");
 
-        Usuario usuario = new Usuario(id, nombre, correo, contrasena, tipoUsuario);
+        Usuario usuario = new Usuario(
+                id,
+                nombre,
+                correo,
+                contrasena,
+                tipoUsuario
+        );
 
         usuarioDAO.actualizarUsuario(usuario);
 
-        response.sendRedirect(request.getContextPath() + "/usuarios?accion=listar");
+        response.sendRedirect(
+                request.getContextPath()
+                        + "/usuarios?accion=listar"
+        );
     }
 
     private void eliminarUsuario(
@@ -153,7 +204,12 @@ public class UsuarioServlet extends HttpServlet {
         String idParametro = request.getParameter("id");
 
         if (idParametro == null) {
-            response.sendError(HttpServletResponse.SC_BAD_REQUEST, "Debe proporcionar el ID del usuario");
+
+            response.sendError(
+                    HttpServletResponse.SC_BAD_REQUEST,
+                    "Debe proporcionar el ID del usuario"
+            );
+
             return;
         }
 
@@ -161,7 +217,10 @@ public class UsuarioServlet extends HttpServlet {
 
         usuarioDAO.eliminarUsuario(id);
 
-        response.sendRedirect(request.getContextPath() + "/usuarios?accion=listar");
+        response.sendRedirect(
+                request.getContextPath()
+                        + "/usuarios?accion=listar"
+        );
     }
 
     private void procesarLogin(
@@ -172,14 +231,54 @@ public class UsuarioServlet extends HttpServlet {
         String correo = request.getParameter("correo");
         String contrasena = request.getParameter("contrasena");
 
-        System.out.println("LOGIN INTENTO -> correo: [" + correo + "] contrasena: [" + contrasena + "]");
+        Usuario usuario = usuarioDAO.validarLogin(
+                correo,
+                contrasena
+        );
 
-        Usuario usuario = usuarioDAO.validarLogin(correo, contrasena);
+        if (usuario == null) {
 
-        if (usuario != null) {
-            response.sendRedirect(request.getContextPath() + "/chat.jsp?idUsuario=" + usuario.getId());
+            response.sendRedirect(
+                    request.getContextPath()
+                            + "/error.jsp"
+            );
+
+            return;
+        }
+
+        String tipoUsuario = usuario.getTipoUsuario();
+
+        if ("Administrador".equalsIgnoreCase(tipoUsuario)) {
+
+            response.sendRedirect(
+                    request.getContextPath()
+                            + "/administrador.jsp?idUsuario="
+                            + usuario.getId()
+            );
+
+        } else if ("Medico".equalsIgnoreCase(tipoUsuario)
+                || "Médico".equalsIgnoreCase(tipoUsuario)) {
+
+            response.sendRedirect(
+                    request.getContextPath()
+                            + "/medico.jsp?idUsuario="
+                            + usuario.getId()
+            );
+
+        } else if ("Paciente".equalsIgnoreCase(tipoUsuario)) {
+
+            response.sendRedirect(
+                    request.getContextPath()
+                            + "/panel-paciente.jsp?idUsuario="
+                            + usuario.getId()
+            );
+
         } else {
-            response.sendRedirect(request.getContextPath() + "/error.jsp");
+
+            response.sendRedirect(
+                    request.getContextPath()
+                            + "/error.jsp"
+            );
         }
     }
 }

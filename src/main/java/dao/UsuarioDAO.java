@@ -11,7 +11,8 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * Gestiona las operaciones CRUD de los usuarios.
+ * Gestiona las operaciones de persistencia de los usuarios
+ * del sistema COMFEY.
  */
 public class UsuarioDAO {
 
@@ -31,21 +32,25 @@ public class UsuarioDAO {
                 """;
 
         try (Connection conexion = ConexionBD.conectar();
-             PreparedStatement sentencia = conexion.prepareStatement(sql)) {
+             PreparedStatement sentencia =
+                     conexion.prepareStatement(sql)) {
 
             sentencia.executeUpdate();
-            System.out.println("Tabla usuarios creada correctamente.");
 
         } catch (SQLException e) {
-            System.out.println("Error al crear la tabla usuarios.");
-            e.printStackTrace();
+            throw new RuntimeException(
+                    "Error al crear la tabla usuarios.",
+                    e
+            );
         }
     }
 
     /**
-     * CREATE: registra un nuevo usuario.
+     * Registra un nuevo usuario.
+     *
+     * @return true si el usuario fue registrado correctamente.
      */
-    public void registrarUsuario(Usuario usuario) {
+    public boolean registrarUsuario(Usuario usuario) {
 
         String sql = """
                 INSERT INTO usuarios
@@ -54,38 +59,86 @@ public class UsuarioDAO {
                 """;
 
         try (Connection conexion = ConexionBD.conectar();
-             PreparedStatement sentencia = conexion.prepareStatement(sql)) {
+             PreparedStatement sentencia =
+                     conexion.prepareStatement(sql)) {
 
             sentencia.setString(1, usuario.getNombre());
             sentencia.setString(2, usuario.getCorreo());
             sentencia.setString(3, usuario.getContrasena());
             sentencia.setString(4, usuario.getTipoUsuario());
 
-            sentencia.executeUpdate();
+            int filas = sentencia.executeUpdate();
 
-            System.out.println("Usuario registrado correctamente.");
+            return filas > 0;
 
         } catch (SQLException e) {
-            System.out.println("Error al registrar el usuario.");
-            e.printStackTrace();
+
+            System.out.println(
+                    "Error al registrar el usuario: "
+                            + e.getMessage()
+            );
+
+            return false;
         }
     }
 
     /**
-     * READ: consulta todos los usuarios.
+     * Verifica si existe un usuario con el correo indicado.
+     */
+    public boolean existeCorreo(String correo) {
+
+        String sql = """
+                SELECT COUNT(*)
+                FROM usuarios
+                WHERE correo = ?
+                """;
+
+        try (Connection conexion = ConexionBD.conectar();
+             PreparedStatement sentencia =
+                     conexion.prepareStatement(sql)) {
+
+            sentencia.setString(1, correo);
+
+            try (ResultSet resultado =
+                         sentencia.executeQuery()) {
+
+                if (resultado.next()) {
+                    return resultado.getInt(1) > 0;
+                }
+            }
+
+        } catch (SQLException e) {
+
+            System.out.println(
+                    "Error al verificar el correo: "
+                            + e.getMessage()
+            );
+        }
+
+        return false;
+    }
+
+    /**
+     * Consulta todos los usuarios.
      */
     public List<Usuario> listarUsuarios() {
 
         List<Usuario> usuarios = new ArrayList<>();
 
         String sql = """
-                SELECT id, nombre, correo, contrasena, tipo_usuario
+                SELECT id,
+                       nombre,
+                       correo,
+                       contrasena,
+                       tipo_usuario
                 FROM usuarios
                 """;
 
         try (Connection conexion = ConexionBD.conectar();
-             PreparedStatement sentencia = conexion.prepareStatement(sql);
-             ResultSet resultado = sentencia.executeQuery()) {
+             PreparedStatement sentencia =
+                     conexion.prepareStatement(sql);
+             ResultSet resultado =
+                     sentencia.executeQuery()) {
 
             while (resultado.next()) {
 
@@ -101,17 +154,20 @@ public class UsuarioDAO {
             }
 
         } catch (SQLException e) {
-            System.out.println("Error al consultar los usuarios.");
-            e.printStackTrace();
+
+            System.out.println(
+                    "Error al consultar usuarios: "
+                            + e.getMessage()
+            );
         }
 
         return usuarios;
     }
 
     /**
-     * UPDATE: actualiza los datos de un usuario.
+     * Actualiza un usuario existente.
      */
-    public void actualizarUsuario(Usuario usuario) {
+    public boolean actualizarUsuario(Usuario usuario) {
 
         String sql = """
                 UPDATE usuarios
@@ -123,7 +179,8 @@ public class UsuarioDAO {
                 """;
 
         try (Connection conexion = ConexionBD.conectar();
-             PreparedStatement sentencia = conexion.prepareStatement(sql)) {
+             PreparedStatement sentencia =
+                     conexion.prepareStatement(sql)) {
 
             sentencia.setString(1, usuario.getNombre());
             sentencia.setString(2, usuario.getCorreo());
@@ -131,58 +188,82 @@ public class UsuarioDAO {
             sentencia.setString(4, usuario.getTipoUsuario());
             sentencia.setInt(5, usuario.getId());
 
-            sentencia.executeUpdate();
+            int filas = sentencia.executeUpdate();
 
-            System.out.println("Usuario actualizado correctamente.");
+            return filas > 0;
 
         } catch (SQLException e) {
-            System.out.println("Error al actualizar el usuario.");
-            e.printStackTrace();
+
+            System.out.println(
+                    "Error al actualizar usuario: "
+                            + e.getMessage()
+            );
+
+            return false;
         }
     }
 
     /**
-     * DELETE: elimina un usuario por su identificador.
+     * Elimina un usuario.
      */
-    public void eliminarUsuario(int id) {
-
-        String sql = "DELETE FROM usuarios WHERE id = ?";
-
-        try (Connection conexion = ConexionBD.conectar();
-             PreparedStatement sentencia = conexion.prepareStatement(sql)) {
-
-            sentencia.setInt(1, id);
-            sentencia.executeUpdate();
-
-            System.out.println("Usuario eliminado correctamente.");
-
-        } catch (SQLException e) {
-            System.out.println("Error al eliminar el usuario.");
-            e.printStackTrace();
-        }
-    }
-
-    /**
-     * LOGIN: busca un usuario por correo y contraseña.
-     * Devuelve el usuario si las credenciales son correctas, o null si no.
-     */
-    public Usuario validarLogin(String correo, String contrasena) {
+    public boolean eliminarUsuario(int id) {
 
         String sql = """
-                SELECT id, nombre, correo, contrasena, tipo_usuario
-                FROM usuarios
-                WHERE correo = ? AND contrasena = ?
+                DELETE FROM usuarios
+                WHERE id = ?
                 """;
 
         try (Connection conexion = ConexionBD.conectar();
-             PreparedStatement sentencia = conexion.prepareStatement(sql)) {
+             PreparedStatement sentencia =
+                     conexion.prepareStatement(sql)) {
+
+            sentencia.setInt(1, id);
+
+            int filas = sentencia.executeUpdate();
+
+            return filas > 0;
+
+        } catch (SQLException e) {
+
+            System.out.println(
+                    "Error al eliminar usuario: "
+                            + e.getMessage()
+            );
+
+            return false;
+        }
+    }
+
+    /**
+     * Valida las credenciales de inicio de sesión.
+     */
+    public Usuario validarLogin(
+            String correo,
+            String contrasena) {
+
+        String sql = """
+                SELECT id,
+                       nombre,
+                       correo,
+                       contrasena,
+                       tipo_usuario
+                FROM usuarios
+                WHERE correo = ?
+                AND contrasena = ?
+                """;
+
+        try (Connection conexion = ConexionBD.conectar();
+             PreparedStatement sentencia =
+                     conexion.prepareStatement(sql)) {
 
             sentencia.setString(1, correo);
             sentencia.setString(2, contrasena);
 
-            try (ResultSet resultado = sentencia.executeQuery()) {
+            try (ResultSet resultado =
+                         sentencia.executeQuery()) {
 
                 if (resultado.next()) {
+
                     return new Usuario(
                             resultado.getInt("id"),
                             resultado.getString("nombre"),
@@ -194,8 +275,11 @@ public class UsuarioDAO {
             }
 
         } catch (SQLException e) {
-            System.out.println("Error al validar el login.");
-            e.printStackTrace();
+
+            System.out.println(
+                    "Error al validar login: "
+                            + e.getMessage()
+            );
         }
 
         return null;

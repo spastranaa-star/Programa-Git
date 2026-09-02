@@ -1,0 +1,219 @@
+<%@ page contentType="text/html;charset=UTF-8" language="java" %>
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>COMFEY - Asistente Médico Virtual</title>
+
+    <link rel="stylesheet"
+          href="${pageContext.request.contextPath}/css/comfey.css">
+
+    <!-- Librerías de React -->
+    <script crossorigin
+            src="https://unpkg.com/react@18/umd/react.development.js"></script>
+
+    <script crossorigin
+            src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+
+    <!-- Babel permite utilizar JSX -->
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+</head>
+
+<body class="comfey-chat-body">
+
+    <!-- Encabezado de COMFEY -->
+    <header class="comfey-header-fixed">
+
+        <img
+            src="${pageContext.request.contextPath}/img/mascota-chat.png"
+            alt="Mascota COMFEY"
+            style="height:40px;">
+
+        COMFEY · Asistente Médico Virtual
+
+    </header>
+
+
+    <!-- Contenedor principal de React -->
+    <div id="root"></div>
+
+
+    <script type="text/babel">
+
+        const { useState, useEffect, useRef } = React;
+
+
+        /**
+         * Componente que representa una burbuja individual.
+         */
+        function Mensaje({ texto, tipo }) {
+
+            return (
+                <div className={"burbuja " + tipo}>
+                    {texto}
+                </div>
+            );
+        }
+
+
+        /**
+         * Componente encargado de mostrar la lista
+         * completa de mensajes del chat.
+         */
+        function ListaMensajes({ mensajes }) {
+
+            const finalChat = useRef(null);
+
+
+            /**
+             * Desplaza automáticamente el chat
+             * hacia el último mensaje.
+             */
+            useEffect(() => {
+
+                if (finalChat.current) {
+
+                    finalChat.current.scrollIntoView({
+                        behavior: "smooth"
+                    });
+
+                }
+
+            }, [mensajes]);
+
+
+            return (
+
+                <div id="chat">
+
+                    {mensajes.map((mensaje, indice) => (
+
+                        <Mensaje
+                            key={indice}
+                            texto={mensaje.texto}
+                            tipo={mensaje.tipo}
+                        />
+
+                    ))}
+
+                    <div ref={finalChat}></div>
+
+                </div>
+
+            );
+        }
+
+
+        /**
+         * Formulario para escribir y enviar mensajes.
+         */
+        function FormularioChat({ alEnviar }) {
+
+            const [mensaje, setMensaje] = useState("");
+
+
+            /**
+             * Actualiza el estado cuando el usuario escribe.
+             */
+            function manejarCambio(evento) {
+
+                setMensaje(evento.target.value);
+
+            }
+
+
+      mponente principal.
+             */
+            function manejarEnvio(evento) {
+
+                evento.preventDefault();
+
+                const texto = mensaje.trim();
+
+                if (texto === "") {
+                    return;
+                }
+
+                alEnviar(texto);
+
+                setMensaje("");
+
+            }
+
+
+            return (
+
+                <form
+                    className="comfey-chat-form"
+                    onSubmit={manejarEnvio}
+                >
+
+                    <input
+                        type="text"
+                        placeholder="Cuéntame tu síntoma..."
+                        value={mensaje}
+                        onChange={manejarCambio}
+                        autoComplete="off"
+                        required
+                    />
+
+                    <button type="submit">
+                        Enviar
+                    </button>
+
+                </form>
+
+            );
+        }
+
+
+        /**
+         * Componente principal de la aplicación React.
+         * Controla los mensajes y la comunicación con
+         * ChatServlet.
+         */
+        function ChatApp() {
+
+            const [mensajes, setMensajes] = useState([
+                {
+                    texto:
+                        "Hola, soy tu Asistente Médico Virtual. " +
+                        "Cuéntame qué síntoma tienes.",
+                    tipo: "asistente"
+                }
+            ]);
+
+
+            /**
+             * Obtiene el identificador del usuario desde
+             * los parámetros de la URL.
+             */
+            const parametros = new URLSearchParams(
+                window.location.search
+            );
+
+            const idUsuario =
+                parametros.get("idUsuario") || 1;
+
+            /**
+             * Envía el mensaje al servidor y recibe
+             * la respuesta generada por ChatServlet.
+             */
+            async function enviarMensaje(texto) {
+
+                // Agregar inmediatamente el mensaje del usuario.
+                setMensajes((mensajesActuales) => [
+
+                    ...mensajesActuales,
+
+
+
+
+
+
+    

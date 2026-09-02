@@ -1,12 +1,7 @@
-# Archivos compilados de Java
-backend/bin/
-
-# Bases de datos locales
+target/
+*.class
+*.log
 *.mv.db
 *.trace.db
-
-# Librerías descargadas localmente
-backend/lib/*.jar
-
-# Archivos generados por Maven
-target/
+.idea/
+.vscode/

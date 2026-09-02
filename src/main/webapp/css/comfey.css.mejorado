@@ -1,0 +1,845 @@
+:root {
+    --comfey-primary: #26A69A;
+    --comfey-primary-dark: #1E8E82;
+    --comfey-primary-light: #E7F7F5;
+    --comfey-accent: #1E88E5;
+    --comfey-accent-light: #EAF4FD;
+    --comfey-bg: #F4F7F9;
+    --comfey-card-bg: #FFFFFF;
+    --comfey-text: #24313A;
+    --comfey-text-light: #687782;
+    --comfey-border: #DDE5E8;
+    --comfey-danger: #D9534F;
+
+    --comfey-radius: 18px;
+    --comfey-radius-small: 12px;
+
+    --comfey-shadow:
+        0 10px 30px rgba(31, 70, 80, 0.10);
+
+    --comfey-shadow-hover:
+        0 14px 35px rgba(31, 70, 80, 0.16);
+}
+
+
+/* ==================================================
+   CONFIGURACIÓN GENERAL
+================================================== */
+
+* {
+    box-sizing: border-box;
+}
+
+
+html {
+    min-height: 100%;
+}
+
+
+body {
+    min-height: 100vh;
+    margin: 0;
+
+    font-family:
+        Arial,
+        Helvetica,
+        sans-serif;
+
+    background:
+        linear-gradient(
+            180deg,
+            #EAF7F6 0%,
+            var(--comfey-bg) 45%,
+            #F7F9FA 100%
+        );
+
+    color: var(--comfey-text);
+}
+
+
+/* ==================================================
+   ENCABEZADO GENERAL
+================================================== */
+
+.comfey-header {
+    background:
+        linear-gradient(
+            135deg,
+            var(--comfey-primary),
+            var(--comfey-primary-dark)
+        );
+
+    color: white;
+
+    padding: 18px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 12px;
+
+    font-size: 20px;
+    font-weight: bold;
+
+    box-shadow:
+        0 4px 15px rgba(30, 142, 130, 0.25);
+}
+
+
+.comfey-header img {
+    height: 46px;
+    width: auto;
+}
+
+
+/* ==================================================
+   CONTENEDOR PRINCIPAL
+================================================== */
+
+.comfey-contenedor {
+    width: calc(100% - 32px);
+    max-width: 540px;
+
+    margin: 35px auto;
+
+    background-color:
+        var(--comfey-card-bg);
+
+    padding: 32px;
+
+    border-radius:
+        var(--comfey-radius);
+
+    border:
+        1px solid rgba(0, 0, 0, 0.04);
+
+    box-shadow:
+        var(--comfey-shadow);
+
+    animation:
+        comfey-aparecer 0.5s ease;
+}
+
+
+@keyframes comfey-aparecer {
+
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+}
+
+
+/* ==================================================
+   HERO Y LOGO
+================================================== */
+
+.comfey-hero {
+    text-align: center;
+
+    margin:
+        5px 0 24px 0;
+}
+
+
+.comfey-hero img {
+    width: 100%;
+    max-width: 220px;
+    height: auto;
+
+    filter:
+        drop-shadow(
+            0 8px 15px rgba(0, 0, 0, 0.08)
+        );
+}
+
+
+/* ==================================================
+   TARJETA DE PRESENTACIÓN
+================================================== */
+
+.comfey-card {
+    display: flex;
+    align-items: center;
+
+    gap: 18px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #E9FAF7,
+            #F7FFFE
+        );
+
+    border:
+        1px solid rgba(38, 166, 154, 0.14);
+
+    border-radius:
+        var(--comfey-radius);
+
+    padding: 18px;
+
+    margin: 20px 0 28px 0;
+
+    box-shadow:
+        0 6px 20px rgba(38, 166, 154, 0.08);
+
+    transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease;
+}
+
+
+.comfey-card:hover {
+    transform:
+        translateY(-3px);
+
+    box-shadow:
+        var(--comfey-shadow-hover);
+}
+
+
+.comfey-card img:first-child {
+    width: 120px;
+    height: 120px;
+
+    object-fit: contain;
+
+    flex-shrink: 0;
+
+    filter:
+        drop-shadow(
+            0 6px 10px rgba(0, 0, 0, 0.10)
+        );
+}
+
+
+.comfey-card img:last-child {
+    width: 100%;
+    max-width: 280px;
+    height: auto;
+
+    object-fit: contain;
+}
+
+
+/* ==================================================
+   TÍTULOS
+================================================== */
+
+h1,
+h2 {
+    text-align: center;
+
+    color:
+        var(--comfey-text);
+
+    margin:
+        10px 0 25px 0;
+
+    font-size:
+        clamp(24px, 5vw, 30px);
+}
+
+
+/* ==================================================
+   FORMULARIOS
+================================================== */
+
+label {
+    display: block;
+
+    margin-top: 18px;
+    margin-bottom: 7px;
+
+    font-weight: bold;
+
+    color:
+        #33434C;
+}
+
+
+input,
+select {
+    width: 100%;
+
+    padding: 13px 14px;
+
+    margin-top: 0;
+
+    border:
+        1px solid var(--comfey-border);
+
+    border-radius:
+        var(--comfey-radius-small);
+
+    background:
+        #FFFFFF;
+
+    color:
+        var(--comfey-text);
+
+    font-size: 16px;
+
+    outline: none;
+
+    transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+
+input:focus,
+select:focus {
+    border-color:
+        var(--comfey-primary);
+
+    box-shadow:
+        0 0 0 4px rgba(38, 166, 154, 0.12);
+}
+
+
+/* ==================================================
+   BOTONES
+================================================== */
+
+button,
+.btn {
+    width: 100%;
+
+    margin-top: 24px;
+
+    padding: 14px 18px;
+
+    border: none;
+
+    border-radius: 14px;
+
+    cursor: pointer;
+
+    font-size: 16px;
+    font-weight: bold;
+
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease,
+        opacity 0.2s ease;
+}
+
+
+button:hover,
+.btn:hover {
+    transform:
+        translateY(-2px);
+}
+
+
+button:active,
+.btn:active {
+    transform:
+        translateY(0);
+}
+
+
+.btn-primary {
+    background:
+        linear-gradient(
+            135deg,
+            var(--comfey-primary),
+            var(--comfey-primary-dark)
+        );
+
+    color: white;
+
+    box-shadow:
+        0 6px 15px rgba(30, 142, 130, 0.22);
+}
+
+
+.btn-primary:hover {
+    box-shadow:
+        0 9px 22px rgba(30, 142, 130, 0.30);
+}
+
+
+.btn-secondary {
+    background:
+        #EEF2F3;
+
+    color:
+        var(--comfey-text);
+}
+
+
+/* ==================================================
+   ENLACES
+================================================== */
+
+.comfey-enlace {
+    text-align: center;
+
+    margin-top: 22px;
+
+    color:
+        var(--comfey-text-light);
+}
+
+
+.comfey-enlace a {
+    color:
+        var(--comfey-primary-dark);
+
+    font-weight: bold;
+
+    text-decoration: none;
+}
+
+
+.comfey-enlace a:hover {
+    text-decoration:
+        underline;
+}
+
+
+/* ==================================================
+   TABLAS
+================================================== */
+
+.comfey-tabla-contenedor {
+    overflow-x: auto;
+
+    border-radius:
+        var(--comfey-radius-small);
+}
+
+
+.comfey-table {
+    width: 100%;
+
+    border-collapse:
+        collapse;
+
+    margin-top: 20px;
+
+    background:
+        white;
+}
+
+
+.comfey-table th,
+.comfey-table td {
+    border-bottom:
+        1px solid var(--comfey-border);
+
+    padding: 13px;
+
+    text-align: left;
+}
+
+
+.comfey-table th {
+    background:
+        var(--comfey-primary);
+
+    color:
+        white;
+}
+
+
+.comfey-table tr:hover {
+    background:
+        #F4FAFA;
+}
+
+
+.comfey-acciones a {
+    margin-right: 10px;
+
+    color:
+        var(--comfey-accent);
+
+    text-decoration: none;
+
+    font-weight: bold;
+}
+
+
+.comfey-acciones a:hover {
+    text-decoration:
+        underline;
+}
+
+
+.btn-link {
+    display: block;
+
+    text-align: center;
+
+    text-decoration: none;
+}
+
+
+/* ==================================================
+   MENSAJES DE ERROR
+================================================== */
+
+.comfey-error {
+    color:
+        var(--comfey-danger);
+
+    text-align:
+        center;
+
+    padding:
+        12px;
+
+    border-radius:
+        var(--comfey-radius-small);
+
+    background:
+        #FFF1F1;
+}
+
+
+/* ==================================================
+   CHAT
+================================================== */
+
+.comfey-chat-body {
+    display: flex;
+
+    flex-direction: column;
+
+    height: 100vh;
+
+    margin: 0;
+
+    overflow: hidden;
+}
+
+
+.comfey-header-fixed {
+    background:
+        linear-gradient(
+            135deg,
+            var(--comfey-primary),
+            var(--comfey-primary-dark)
+        );
+
+    color: white;
+
+    padding:
+        14px 20px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: 12px;
+
+    font-size: 19px;
+    font-weight: bold;
+
+    box-shadow:
+        0 3px 12px rgba(0, 0, 0, 0.14);
+
+    position: relative;
+
+    z-index: 10;
+}
+
+
+.comfey-header-fixed img {
+    height: 54px;
+    width: auto;
+
+    filter:
+        drop-shadow(
+            0 3px 5px rgba(0, 0, 0, 0.12)
+        );
+}
+
+
+/* ==================================================
+   ADVERTENCIA MÉDICA
+================================================== */
+
+.comfey-advertencia {
+    margin: 14px 16px 0 16px;
+
+    padding: 12px 15px;
+
+    background:
+        #FFF8E6;
+
+    border:
+        1px solid #F3D78B;
+
+    border-radius:
+        12px;
+
+    color:
+        #705A19;
+
+    font-size: 14px;
+
+    line-height: 1.5;
+
+    text-align: center;
+}
+
+
+/* ==================================================
+   CONTENEDOR DEL CHAT
+================================================== */
+
+#root {
+    display: flex;
+
+    flex-direction: column;
+
+    flex: 1;
+
+    min-height: 0;
+}
+
+
+#chat {
+    flex: 1;
+
+    overflow-y: auto;
+
+    padding:
+        22px 16px;
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 4px;
+
+    background:
+        linear-gradient(
+            180deg,
+            #F3FAF9,
+            #F7F9FA
+        );
+}
+
+
+/* ==================================================
+   BURBUJAS
+================================================== */
+
+.burbuja {
+    max-width: 82%;
+
+    padding:
+        13px 17px;
+
+    margin-bottom: 8px;
+
+    border-radius:
+        18px;
+
+    line-height: 1.5;
+
+    font-size: 15px;
+
+    box-shadow:
+        0 3px 8px rgba(0, 0, 0, 0.06);
+
+    animation:
+        comfey-mensaje 0.25s ease;
+}
+
+
+@keyframes comfey-mensaje {
+
+    from {
+        opacity: 0;
+        transform: translateY(5px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+}
+
+
+.usuario {
+    align-self: flex-end;
+
+    background:
+        linear-gradient(
+            135deg,
+            var(--comfey-accent),
+            #1976D2
+        );
+
+    color: white;
+
+    border-bottom-right-radius:
+        5px;
+}
+
+
+.asistente {
+    align-self: flex-start;
+
+    background:
+        white;
+
+    color:
+        var(--comfey-text);
+
+    border:
+        1px solid var(--comfey-border);
+
+    border-bottom-left-radius:
+        5px;
+}
+
+
+/* ==================================================
+   FORMULARIO DEL CHAT
+================================================== */
+
+.comfey-chat-form {
+    display: flex;
+
+    gap: 10px;
+
+    padding:
+        14px 16px;
+
+    background:
+        white;
+
+    border-top:
+        1px solid var(--comfey-border);
+
+    box-shadow:
+        0 -4px 15px rgba(0, 0, 0, 0.04);
+}
+
+
+.comfey-chat-form input {
+    flex: 1;
+
+    padding:
+        13px 16px;
+
+    border-radius:
+        25px;
+
+    margin: 0;
+
+    font-size: 15px;
+}
+
+
+.comfey-chat-form button {
+    width: auto;
+
+    margin: 0;
+
+    padding:
+        0 22px;
+
+    border-radius:
+        25px;
+
+    background:
+        linear-gradient(
+            135deg,
+            var(--comfey-primary),
+            var(--comfey-primary-dark)
+        );
+
+    color: white;
+
+    box-shadow:
+        none;
+}
+
+
+.comfey-chat-form button:hover {
+    transform:
+        translateY(-1px);
+}
+
+
+/* ==================================================
+   DISEÑO PARA CELULARES
+================================================== */
+
+@media (max-width: 600px) {
+
+    .comfey-contenedor {
+        width: calc(100% - 20px);
+
+        margin: 10px auto;
+
+        padding: 22px 18px;
+    }
+
+
+    .comfey-card {
+        gap: 12px;
+
+        padding: 14px;
+    }
+
+
+    .comfey-card img:first-child {
+        width: 90px;
+        height: 90px;
+    }
+
+
+    .comfey-card img:last-child {
+        max-width: 100%;
+    }
+
+
+    .comfey-header-fixed {
+        font-size: 16px;
+
+        padding: 12px;
+    }
+
+
+    .comfey-header-fixed img {
+        height: 45px;
+    }
+
+
+    .burbuja {
+        max-width: 88%;
+
+        font-size: 15px;
+    }
+
+
+    .comfey-chat-form {
+        padding: 10px;
+    }
+
+
+    .comfey-chat-form button {
+        padding:
+            0 16px;
+    }
+
+}
