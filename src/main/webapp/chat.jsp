@@ -14,16 +14,16 @@
     <link rel="stylesheet"
           href="${pageContext.request.contextPath}/css/comfey.css">
 
-    <!-- React -->
+    <!-- Librerías de React -->
     <script crossorigin
             src="https://unpkg.com/react@18/umd/react.development.js"></script>
 
-    <!-- ReactDOM -->
     <script crossorigin
             src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
 
     <!-- Babel permite utilizar JSX dentro del archivo JSP -->
     <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
 </head>
 
 
@@ -42,13 +42,12 @@
     </header>
 
 
-    <!-- Contenedor donde React renderiza la aplicación -->
+    <!-- Contenedor principal de React -->
     <div id="root"></div>
 
 
     <script type="text/babel">
 
-        // Hooks utilizados por la aplicación.
         const {
             useState,
             useEffect,
@@ -57,11 +56,8 @@
 
 
         /**
-         * Componente que representa una burbuja de mensaje.
-         *
-         * @param {Object} props Propiedades del componente.
-         * @param {String} props.texto Contenido del mensaje.
-         * @param {String} props.tipo Tipo de mensaje.
+         * Componente que representa una burbuja
+         * dentro de la conversación.
          */
         function Mensaje({ texto, tipo }) {
 
@@ -75,10 +71,29 @@
 
 
         /**
-         * Muestra todos los mensajes del chat.
-         *
-         * También realiza el desplazamiento automático
-         * hacia el último mensaje.
+         * Componente que muestra la advertencia
+         * sobre el uso orientativo del asistente.
+         */
+        function AdvertenciaMedica() {
+
+            return (
+
+                <div className="comfey-advertencia">
+
+                    ⚕️ COMFEY brinda orientación general y
+                    no reemplaza la consulta con un profesional
+                    de la salud.
+
+                </div>
+
+            );
+
+        }
+
+
+        /**
+         * Componente encargado de mostrar todos
+         * los mensajes de la conversación.
          */
         function ListaMensajes({ mensajes, cargando }) {
 
@@ -86,8 +101,8 @@
 
 
             /**
-             * Se ejecuta cuando cambian los mensajes o
-             * el estado de carga.
+             * Realiza desplazamiento automático
+             * hacia el último mensaje.
              */
             useEffect(() => {
 
@@ -117,17 +132,17 @@
                     ))}
 
 
-                    {/* Mensaje temporal mientras llega la respuesta */}
                     {cargando && (
 
                         <div className="burbuja asistente">
+
                             COMFEY está escribiendo...
+
                         </div>
 
                     )}
 
 
-                    {/* Referencia para el desplazamiento automático */}
                     <div ref={finalChat}></div>
 
                 </div>
@@ -138,16 +153,16 @@
 
 
         /**
-         * Formulario utilizado para escribir mensajes.
+         * Componente del formulario utilizado
+         * para enviar mensajes.
          */
         function FormularioChat({ alEnviar, cargando }) {
 
-            // Estado del texto escrito por el usuario.
             const [mensaje, setMensaje] = useState("");
 
 
             /**
-             * Actualiza el estado cuando el usuario escribe.
+             * Actualiza el estado del mensaje.
              */
             function manejarCambio(evento) {
 
@@ -166,17 +181,13 @@
                 const texto = mensaje.trim();
 
 
-                // Evita mensajes vacíos o múltiples envíos.
                 if (texto === "" || cargando) {
                     return;
                 }
 
 
-                // Envía el mensaje al componente principal.
                 alEnviar(texto);
 
-
-                // Limpia el campo de texto.
                 setMensaje("");
 
             }
@@ -221,23 +232,17 @@
         /**
          * Componente principal de COMFEY.
          *
-         * Controla:
-         * - Los mensajes.
-         * - El estado de carga.
-         * - La comunicación con ChatServlet.
+         * Controla los mensajes, el estado de carga
+         * y la comunicación con ChatServlet.
          */
         function ChatApp() {
 
 
-            /**
-             * Estado que almacena todos los mensajes
-             * mostrados en la conversación.
-             */
             const [mensajes, setMensajes] = useState([
 
                 {
                     texto:
-                        "Hola, soy tu Asistente Médico Virtual. " +
+                        "Hola, soy COMFEY, tu Asistente Médico Virtual. " +
                         "Cuéntame qué síntoma tienes.",
 
                     tipo: "asistente"
@@ -246,16 +251,12 @@
             ]);
 
 
-            /**
-             * Indica si COMFEY está esperando una respuesta
-             * desde el servidor.
-             */
             const [cargando, setCargando] = useState(false);
 
 
             /**
-             * Obtiene el identificador del usuario desde
-             * los parámetros de la URL.
+             * Obtiene el identificador del usuario
+             * desde la URL.
              */
             const parametros = new URLSearchParams(
                 window.location.search
@@ -266,9 +267,7 @@
 
 
             /**
-             * Envía un mensaje al ChatServlet.
-             *
-             * @param {String} texto Mensaje escrito por el usuario.
+             * Envía el mensaje al ChatServlet.
              */
             async function enviarMensaje(texto) {
 
@@ -286,11 +285,11 @@
                 ]);
 
 
-                // Activar el estado de espera.
+                // Activar estado de espera.
                 setCargando(true);
 
 
-                // Preparar los datos para enviar al Servlet.
+                // Preparar datos para enviar al servidor.
                 const datos = new URLSearchParams();
 
                 datos.append("idUsuario", idUsuario);
@@ -300,7 +299,6 @@
                 try {
 
 
-                    // Comunicación con el backend.
                     const respuesta = await fetch(
 
                         "${pageContext.request.contextPath}/chat",
@@ -319,7 +317,7 @@
                     );
 
 
-                    // Verificar que la respuesta HTTP sea correcta.
+                    // Verificar la respuesta del servidor.
                     if (!respuesta.ok) {
 
                         throw new Error(
@@ -329,12 +327,11 @@
                     }
 
 
-                    // Convertir la respuesta a JSON.
                     const resultado =
                         await respuesta.json();
 
 
-                    // Mostrar la respuesta del asistente.
+                    // Agregar la respuesta del asistente.
                     setMensajes((mensajesActuales) => [
 
                         ...mensajesActuales,
@@ -350,7 +347,7 @@
                 } catch (error) {
 
 
-                    // Mostrar un mensaje cuando ocurre un error.
+                    // Mostrar mensaje en caso de error.
                     setMensajes((mensajesActuales) => [
 
                         ...mensajesActuales,
@@ -358,8 +355,7 @@
                         {
                             texto:
                                 "Ocurrió un error al conectar " +
-                                "con el asistente. " +
-                                "Inténtalo nuevamente.",
+                                "con el asistente. Inténtalo nuevamente.",
 
                             tipo: "asistente"
                         }
@@ -370,7 +366,7 @@
                 } finally {
 
 
-                    // Finalizar el estado de carga siempre.
+                    // Finalizar el estado de carga.
                     setCargando(false);
 
                 }
@@ -378,13 +374,12 @@
             }
 
 
-            /**
-             * Renderiza los componentes principales
-             * de la aplicación.
-             */
             return (
 
                 <>
+
+                    <AdvertenciaMedica />
+
 
                     <ListaMensajes
                         mensajes={mensajes}
@@ -405,16 +400,13 @@
 
 
         /**
-         * Crear la raíz de React.
+         * Crear la raíz de React y renderizar
+         * la aplicación.
          */
         const root = ReactDOM.createRoot(
             document.getElementById("root")
         );
 
-
-        /**
-         * Renderizar la aplicación principal.
-         */
         root.render(<ChatApp />);
 
     </script>
@@ -422,4 +414,3 @@
 </body>
 
 </html>
-
