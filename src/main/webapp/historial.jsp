@@ -1,14 +1,20 @@
 <%@ page contentType="text/html;charset=UTF-8" language="java" %>
 <%@ page import="java.util.List" %>
 <%@ page import="modelo.Consulta" %>
+<%!
+private String escaparHtml(String texto) {
+    if (texto == null) return "";
+    return texto.replace("&", "&amp;")
+                .replace("<", "&lt;")
+                .replace(">", "&gt;");
+}
+%>
+
 
 <%
     List<Consulta> consultas =
             (List<Consulta>) request.getAttribute("consultas");
 
-    Object idObjeto = request.getAttribute("idUsuario");
-    String idUsuario =
-            idObjeto != null ? idObjeto.toString() : "0";
 %>
 
 <!DOCTYPE html>
@@ -44,7 +50,7 @@
 
     </div>
 
-    <a href="${pageContext.request.contextPath}/panel-paciente.jsp?idUsuario=<%= idUsuario %>"
+    <a href="${pageContext.request.contextPath}/panel-paciente.jsp"
        class="comfey-btn-salir">
 
         ← Volver
@@ -90,7 +96,7 @@
                 Cuando hables con COMFEY, tus consultas aparecerán aquí.
             </p>
 
-            <a href="${pageContext.request.contextPath}/chat.jsp?idUsuario=<%= idUsuario %>"
+            <a href="${pageContext.request.contextPath}/chat.jsp"
                class="comfey-historial-boton">
 
                 Hablar con COMFEY
@@ -121,7 +127,7 @@
                 <strong>👤 Tú</strong>
 
                 <p>
-                    <%= consulta.getMensajeUsuario() %>
+                    <%= escaparHtml(consulta.getMensajeUsuario()) %>
                 </p>
 
             </div>
@@ -132,7 +138,7 @@
                 <strong>🤖 COMFEY</strong>
 
                 <p>
-                    <%= consulta.getRespuestaAsistente() %>
+                    <%= escaparHtml(consulta.getRespuestaAsistente()) %>
                 </p>
 
             </div>

@@ -1,9 +1,5 @@
 <%@ page contentType="text/html;charset=UTF-8" language="java" %>
 
-<%
-String idUsuario = request.getParameter("idUsuario");
-if (idUsuario == null || idUsuario.isBlank()) idUsuario = "0";
-%>
 
 <!DOCTYPE html>
 <html lang="es">
@@ -32,10 +28,12 @@ if (idUsuario == null || idUsuario.isBlank()) idUsuario = "0";
 
     </div>
 
-    <a href="${pageContext.request.contextPath}/login.jsp"
-       class="comfey-btn-salir">
-        🚪 Salir
-    </a>
+    <form action="${pageContext.request.contextPath}/logout" method="post">
+        <input type="hidden" name="csrfToken" value="${sessionScope.csrfToken}">
+        <button type="submit" class="comfey-btn-salir">
+            🚪 Salir
+        </button>
+    </form>
 </header>
 
 
@@ -56,7 +54,7 @@ if (idUsuario == null || idUsuario.isBlank()) idUsuario = "0";
 
     <section class="comfey-panel-opciones">
 
-        <a href="${pageContext.request.contextPath}/chat.jsp?idUsuario=<%= idUsuario %>"
+        <a href="${pageContext.request.contextPath}/chat.jsp"
            class="comfey-opcion-card">
 
             <div class="comfey-opcion-icono">💬</div>
@@ -71,7 +69,7 @@ if (idUsuario == null || idUsuario.isBlank()) idUsuario = "0";
         </a>
 
 
-        <a href="${pageContext.request.contextPath}/historial?idUsuario=<%= idUsuario %>" class="comfey-opcion-card">
+        <a href="${pageContext.request.contextPath}/historial" class="comfey-opcion-card">
 
             <div class="comfey-opcion-icono">📋</div>
 
@@ -85,7 +83,7 @@ if (idUsuario == null || idUsuario.isBlank()) idUsuario = "0";
         </a>
 
 
-        <a href="#perfil" class="comfey-opcion-card">
+        <a href="${pageContext.request.contextPath}/modulos?v=perfil" class="comfey-opcion-card">
 
             <div class="comfey-opcion-icono">👤</div>
 
@@ -99,7 +97,7 @@ if (idUsuario == null || idUsuario.isBlank()) idUsuario = "0";
         </a>
 
 
-        <a href="#citas" class="comfey-opcion-card">
+        <a href="${pageContext.request.contextPath}/modulos?v=citas" class="comfey-opcion-card">
 
             <div class="comfey-opcion-icono">📅</div>
 
@@ -113,7 +111,7 @@ if (idUsuario == null || idUsuario.isBlank()) idUsuario = "0";
         </a>
 
 
-        <a href="#emergencias" class="comfey-opcion-card">
+        <a href="${pageContext.request.contextPath}/modulos?v=contactos" class="comfey-opcion-card">
 
             <div class="comfey-opcion-icono">🚨</div>
 
@@ -127,7 +125,7 @@ if (idUsuario == null || idUsuario.isBlank()) idUsuario = "0";
         </a>
 
 
-        <a href="#salud" class="comfey-opcion-card">
+        <a href="${pageContext.request.contextPath}/modulos?v=salud" class="comfey-opcion-card">
 
             <div class="comfey-opcion-icono">❤️</div>
 

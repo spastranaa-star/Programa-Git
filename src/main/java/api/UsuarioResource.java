@@ -1,6 +1,7 @@
 package api;
 
 import api.dto.RespuestaApi;
+import api.dto.UsuarioPublico;
 import dao.UsuarioDAO;
 import modelo.Usuario;
 
@@ -12,11 +13,6 @@ import jakarta.ws.rs.Produces;
 import jakarta.ws.rs.core.MediaType;
 import jakarta.ws.rs.core.Response;
 
-import java.util.List;
-
-/**
- * API REST para la gestión de usuarios del sistema COMFEY.
- */
 @Path("/usuarios")
 @Produces(MediaType.APPLICATION_JSON)
 @Consumes(MediaType.APPLICATION_JSON)
@@ -25,208 +21,147 @@ public class UsuarioResource {
     private final UsuarioDAO usuarioDAO;
 
     public UsuarioResource() {
-
         usuarioDAO = new UsuarioDAO();
         usuarioDAO.crearTabla();
     }
 
     /**
-     * Endpoint de prueba.
-     *
-     * GET /api/usuarios
+     * El listado general requiere autenticacion y autorizacion.
+     * Se deshabilita mientras se implementa el control de sesiones.
      */
     @GET
     public Response listarUsuarios() {
-
-        List<Usuario> usuarios =
-                usuarioDAO.listarUsuarios();
-
-        RespuestaApi respuesta =
-                new RespuestaApi(
-                        true,
-                        "Usuarios consultados correctamente.",
-                        usuarios
-                );
-
-        return Response.ok(respuesta).build();
+        return Response.status(Response.Status.FORBIDDEN)
+                .entity(new RespuestaApi(
+                        false,
+                        "Operacion no disponible sin autorizacion.",
+                        null
+                ))
+                .build();
     }
 
     /**
-     * Endpoint para registrar usuarios.
-     *
-     * POST /api/usuarios/registro
+     * Registro publico limitado al rol Paciente.
      */
     @POST
     @Path("/registro")
-    public Response registrarUsuario(
-            Usuario usuario) {
+    public Response registrarUsuario(Usuario usuario) {
 
-        if (usuario == null) {
-
-            return Response
-                    .status(Response.Status.BAD_REQUEST)
-                    .entity(
-                            new RespuestaApi(
-                                    false,
-                                    "Debe enviar los datos del usuario.",
-                                    null
-                            )
-                    )
-                    .build();
-        }
-
-        if (esVacio(usuario.getNombre())
+        if (usuario == null
+                || esVacio(usuario.getNombre())
                 || esVacio(usuario.getCorreo())
-                || esVacio(usuario.getContrasena())
-                || esVacio(usuario.getTipoUsuario())) {
+                || esVacio(usuario.getContrasena())) {
 
-            return Response
-                    .status(Response.Status.BAD_REQUEST)
-                    .entity(
-                            new RespuestaApi(
-                                    false,
-                                    "Todos los campos son obligatorios.",
-                                    null
-                            )
-                    )
-                    .build();
+            return respuesta(
+                    Response.Status.BAD_REQUEST,
+                    false,
+                    "Nombre, correo y contrasena son obligatorios."
+            );
         }
 
-        if (!usuario.getCorreo().contains("@")) {
+        String correo = usuario.getCorreo().trim();
 
-            return Response
-                    .status(Response.Status.BAD_REQUEST)
-                    .entity(
-                            new RespuestaApi(
-                                    false,
-                                    "El correo electrónico no es válido.",
-                                    null
-                            )
-                    )
-                    .build();
+        if (!correo.matches("^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$")) {
+            return respuesta(
+                    Response.Status.BAD_REQUEST,
+                    false,
+                    "El correo electronico no es valido."
+            );
         }
 
-        if (usuarioDAO.existeCorreo(
-                usuario.getCorreo())) {
-
-            return Response
-                    .status(Response.Status.CONFLICT)
-                    .entity(
-                            new RespuestaApi(
-                                    false,
-                                    "El correo ya está registrado.",
-                                    null
-                            )
-                    )
-                    .build();
+        if (usuario.getContrasena().length() < 12
+                || usuario.getContrasena().length() > 128) {
+            return respuesta(
+                    Response.Status.BAD_REQUEST,
+                    false,
+                    "La contrasena debe tener entre 12 y 128 caracteres."
+            );
         }
 
-        boolean registrado =
-                usuarioDAO.registrarUsuario(usuario);
-
-        if (registrado) {
-
-            return Response
-                    .status(Response.Status.CREATED)
-                    .entity(
-                            new RespuestaApi(
-                                    true,
-                                    "Usuario registrado correctamente.",
-                                    usuario
-                            )
-                    )
-                    .build();
+        if (usuarioDAO.existeCorreo(correo)) {
+            return respuesta(
+                    Response.Status.CONFLICT,
+                    false,
+                    "No fue posible registrar esa cuenta. Verifique los datos."
+            );
         }
 
-        return Response
-                .status(Response.Status.INTERNAL_SERVER_ERROR)
-                .entity(
-                        new RespuestaApi(
-                                false,
-                                "No fue posible registrar el usuario.",
-                                null
-                        )
-                )
+        Usuario nuevo = new Usuario(
+                usuario.getNombre().trim(),
+                correo,
+                usuario.getContrasena(),
+                "Paciente"
+        );
+
+        boolean registrado = usuarioDAO.registrarUsuario(nuevo);
+
+        if (!registrado) {
+            return respuesta(
+                    Response.Status.INTERNAL_SERVER_ERROR,
+                    false,
+                    "No fue posible completar el registro."
+            );
+        }
+
+        return Response.status(Response.Status.CREATED)
+                .entity(new RespuestaApi(
+                        true,
+                        "Cuenta de paciente registrada correctamente.",
+                        new UsuarioPublico(nuevo)
+                ))
                 .build();
     }
 
     /**
-     * Endpoint para iniciar sesión.
-     *
-     * POST /api/usuarios/login
+     * Valida credenciales y devuelve solamente datos publicos.
+     * La sesion HTTP se implementara en una etapa posterior.
      */
     @POST
     @Path("/login")
-    public Response iniciarSesion(
-            Usuario credenciales) {
+    public Response iniciarSesion(Usuario credenciales) {
 
-        if (credenciales == null) {
+        if (credenciales == null
+                || esVacio(credenciales.getCorreo())
+                || esVacio(credenciales.getContrasena())) {
 
-            return Response
-                    .status(Response.Status.BAD_REQUEST)
-                    .entity(
-                            new RespuestaApi(
-                                    false,
-                                    "Debe enviar las credenciales.",
-                                    null
-                            )
-                    )
-                    .build();
+            return respuesta(
+                    Response.Status.BAD_REQUEST,
+                    false,
+                    "Correo y contrasena son obligatorios."
+            );
         }
 
-        if (esVacio(credenciales.getCorreo())
-                || esVacio(
-                        credenciales.getContrasena())) {
+        Usuario usuario = usuarioDAO.validarLogin(
+                credenciales.getCorreo().trim(),
+                credenciales.getContrasena()
+        );
 
-            return Response
-                    .status(Response.Status.BAD_REQUEST)
-                    .entity(
-                            new RespuestaApi(
-                                    false,
-                                    "Correo y contraseña son obligatorios.",
-                                    null
-                            )
-                    )
-                    .build();
+        if (usuario == null) {
+            return respuesta(
+                    Response.Status.UNAUTHORIZED,
+                    false,
+                    "Correo o contrasena incorrectos."
+            );
         }
 
-        Usuario usuario =
-                usuarioDAO.validarLogin(
-                        credenciales.getCorreo(),
-                        credenciales.getContrasena()
-                );
+        return Response.ok(new RespuestaApi(
+                true,
+                "Credenciales verificadas. La autenticacion por sesion esta pendiente.",
+                new UsuarioPublico(usuario)
+        )).build();
+    }
 
-        if (usuario != null) {
+    private Response respuesta(
+            Response.Status estado,
+            boolean exitoso,
+            String mensaje) {
 
-            return Response
-                    .ok(
-                            new RespuestaApi(
-                                    true,
-                                    "Inicio de sesión exitoso.",
-                                    usuario
-                            )
-                    )
-                    .build();
-        }
-
-        return Response
-                .status(Response.Status.UNAUTHORIZED)
-                .entity(
-                        new RespuestaApi(
-                                false,
-                                "Correo o contraseña incorrectos.",
-                                null
-                        )
-                )
+        return Response.status(estado)
+                .entity(new RespuestaApi(exitoso, mensaje, null))
                 .build();
     }
 
-    /**
-     * Verifica si un texto está vacío.
-     */
     private boolean esVacio(String valor) {
-
-        return valor == null
-                || valor.trim().isEmpty();
+        return valor == null || valor.trim().isEmpty();
     }
 }

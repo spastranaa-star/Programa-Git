@@ -1037,3 +1037,26 @@ button, .btn {
     border-radius: 12px;
     font-weight: bold;
 }
+
+/* Correccion: selector de tipo de cuenta visible en el registro */
+#tipoUsuario {
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    width: 100%;
+    min-height: 44px;
+    margin: 10px 0 18px;
+    padding: 10px;
+    color: #222;
+    background-color: #fff;
+    border: 1px solid #999;
+    border-radius: 6px;
+    font-size: 16px;
+}
+
+/* COMFEY: enlaces de funciones todavía no implementadas */
+a[aria-disabled="true"] {
+    opacity: 0.65;
+    cursor: not-allowed;
+    text-decoration: none;
+}

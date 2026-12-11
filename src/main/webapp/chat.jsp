@@ -241,6 +241,7 @@
                     <input
                         type="text"
                         placeholder="Cuéntame qué síntoma tienes..."
+                        maxLength={1000}
                         value={mensaje}
                         onChange={manejarCambio}
                         autoComplete="off"
@@ -290,16 +291,6 @@
             const [cargando, setCargando] = useState(false);
 
 
-            const parametros = new URLSearchParams(
-
-                window.location.search
-
-            );
-
-
-            const idUsuario =
-
-                parametros.get("idUsuario") || 1;
 
 
             async function enviarMensaje(texto) {
@@ -326,7 +317,6 @@
                 const datos = new URLSearchParams();
 
 
-                datos.append("idUsuario", idUsuario);
 
                 datos.append("mensaje", texto);
 

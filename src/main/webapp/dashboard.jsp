@@ -1,10 +1,22 @@
 <%@ page contentType="text/html;charset=UTF-8" language="java" %>
 
 <%
-    String idUsuario = request.getParameter("idUsuario");
+    jakarta.servlet.http.HttpSession sesion = request.getSession(false);
 
-    if (idUsuario == null || idUsuario.trim().isEmpty()) {
+    if (sesion == null || sesion.getAttribute("usuarioId") == null || sesion.getAttribute("usuarioTipo") == null) {
         response.sendRedirect(request.getContextPath() + "/login.jsp");
+        return;
+    }
+
+    String rol = String.valueOf(sesion.getAttribute("usuarioTipo"));
+
+    if ("Administrador".equalsIgnoreCase(rol)) {
+        response.sendRedirect(request.getContextPath() + "/administrador.jsp");
+        return;
+    }
+
+    if ("Medico".equalsIgnoreCase(rol)) {
+        response.sendRedirect(request.getContextPath() + "/medico.jsp");
         return;
     }
 %>
@@ -71,7 +83,7 @@
 
         <a
             class="comfey-menu-card"
-            href="${pageContext.request.contextPath}/chat.jsp?idUsuario=<%= idUsuario %>"
+            href="${pageContext.request.contextPath}/chat.jsp"
         >
 
             <div class="comfey-menu-icono">💬</div>
@@ -88,7 +100,7 @@
 
         <a
             class="comfey-menu-card"
-            href="#"
+            href="${pageContext.request.contextPath}/historial"
         >
 
             <div class="comfey-menu-icono">📋</div>
@@ -174,14 +186,12 @@
 
 
     <section class="comfey-dashboard-salir">
-
-        <a
-            href="${pageContext.request.contextPath}/login.jsp"
-            class="btn btn-secondary"
-        >
-            Cerrar sesión
-        </a>
-
+        <form action="${pageContext.request.contextPath}/logout" method="post">
+        <input type="hidden" name="csrfToken" value="${sessionScope.csrfToken}">
+            <button type="submit" class="btn btn-secondary">
+                Cerrar sesión
+            </button>
+        </form>
     </section>
 
 </main>

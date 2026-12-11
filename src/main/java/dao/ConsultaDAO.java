@@ -46,7 +46,11 @@ public class ConsultaDAO {
     /**
      * CREATE: guarda una nueva consulta (mensaje + respuesta) en el historial.
      */
-    public void guardarConsulta(Consulta consulta) {
+    public boolean guardarConsulta(Consulta consulta) {
+
+        if (consulta == null) {
+            return false;
+        }
 
         String sql = """
                 INSERT INTO consultas
@@ -61,13 +65,12 @@ public class ConsultaDAO {
             sentencia.setString(2, consulta.getMensajeUsuario());
             sentencia.setString(3, consulta.getRespuestaAsistente());
 
-            sentencia.executeUpdate();
-
-            System.out.println("Consulta guardada correctamente.");
+            int filas = sentencia.executeUpdate();
+            return filas == 1;
 
         } catch (SQLException e) {
-            System.out.println("Error al guardar la consulta.");
-            e.printStackTrace();
+            System.err.println("Error al guardar la consulta: " + e.getMessage());
+            return false;
         }
     }
 

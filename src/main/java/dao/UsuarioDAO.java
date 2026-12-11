@@ -2,7 +2,10 @@ package dao;
 
 import conexion.ConexionBD;
 import modelo.Usuario;
+import seguridad.ProtectorContrasenas;
 
+import java.nio.charset.StandardCharsets;
+import java.security.MessageDigest;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
@@ -10,15 +13,8 @@ import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * Gestiona las operaciones de persistencia de los usuarios
- * del sistema COMFEY.
- */
 public class UsuarioDAO {
 
-    /**
-     * Crea la tabla usuarios si no existe.
-     */
     public void crearTabla() {
 
         String sql = """
@@ -32,24 +28,17 @@ public class UsuarioDAO {
                 """;
 
         try (Connection conexion = ConexionBD.conectar();
-             PreparedStatement sentencia =
-                     conexion.prepareStatement(sql)) {
+             PreparedStatement sentencia = conexion.prepareStatement(sql)) {
 
             sentencia.executeUpdate();
 
         } catch (SQLException e) {
             throw new RuntimeException(
-                    "Error al crear la tabla usuarios.",
-                    e
+                    "Error al crear la tabla usuarios.", e
             );
         }
     }
 
-    /**
-     * Registra un nuevo usuario.
-     *
-     * @return true si el usuario fue registrado correctamente.
-     */
     public boolean registrarUsuario(Usuario usuario) {
 
         String sql = """
@@ -58,33 +47,32 @@ public class UsuarioDAO {
                 VALUES (?, ?, ?, ?)
                 """;
 
+        if (usuario == null
+                || usuario.getContrasena() == null
+                || usuario.getContrasena().isBlank()) {
+            return false;
+        }
+
+        String hash = ProtectorContrasenas.generarHash(
+                usuario.getContrasena()
+        );
+
         try (Connection conexion = ConexionBD.conectar();
-             PreparedStatement sentencia =
-                     conexion.prepareStatement(sql)) {
+             PreparedStatement sentencia = conexion.prepareStatement(sql)) {
 
             sentencia.setString(1, usuario.getNombre());
             sentencia.setString(2, usuario.getCorreo());
-            sentencia.setString(3, usuario.getContrasena());
+            sentencia.setString(3, hash);
             sentencia.setString(4, usuario.getTipoUsuario());
 
-            int filas = sentencia.executeUpdate();
-
-            return filas > 0;
+            return sentencia.executeUpdate() > 0;
 
         } catch (SQLException e) {
-
-            System.out.println(
-                    "Error al registrar el usuario: "
-                            + e.getMessage()
-            );
-
+            System.out.println("Error al registrar usuario.");
             return false;
         }
     }
 
-    /**
-     * Verifica si existe un usuario con el correo indicado.
-     */
     public boolean existeCorreo(String correo) {
 
         String sql = """
@@ -94,194 +82,210 @@ public class UsuarioDAO {
                 """;
 
         try (Connection conexion = ConexionBD.conectar();
-             PreparedStatement sentencia =
-                     conexion.prepareStatement(sql)) {
+             PreparedStatement sentencia = conexion.prepareStatement(sql)) {
 
             sentencia.setString(1, correo);
 
-            try (ResultSet resultado =
-                         sentencia.executeQuery()) {
-
-                if (resultado.next()) {
-                    return resultado.getInt(1) > 0;
-                }
+            try (ResultSet resultado = sentencia.executeQuery()) {
+                return resultado.next() && resultado.getInt(1) > 0;
             }
 
         } catch (SQLException e) {
-
-            System.out.println(
-                    "Error al verificar el correo: "
-                            + e.getMessage()
-            );
+            System.out.println("Error al verificar el correo.");
+            return true;
         }
-
-        return false;
     }
 
-    /**
-     * Consulta todos los usuarios.
-     */
     public List<Usuario> listarUsuarios() {
 
         List<Usuario> usuarios = new ArrayList<>();
 
         String sql = """
-                SELECT id,
-                       nombre,
-                       correo,
-                       contrasena,
-                       tipo_usuario
+                SELECT id, nombre, correo, tipo_usuario
                 FROM usuarios
                 """;
 
         try (Connection conexion = ConexionBD.conectar();
-             PreparedStatement sentencia =
-                     conexion.prepareStatement(sql);
-             ResultSet resultado =
-                     sentencia.executeQuery()) {
+             PreparedStatement sentencia = conexion.prepareStatement(sql);
+             ResultSet resultado = sentencia.executeQuery()) {
 
             while (resultado.next()) {
-
-                Usuario usuario = new Usuario(
+                usuarios.add(new Usuario(
                         resultado.getInt("id"),
                         resultado.getString("nombre"),
                         resultado.getString("correo"),
-                        resultado.getString("contrasena"),
+                        null,
                         resultado.getString("tipo_usuario")
-                );
-
-                usuarios.add(usuario);
+                ));
             }
 
         } catch (SQLException e) {
-
-            System.out.println(
-                    "Error al consultar usuarios: "
-                            + e.getMessage()
-            );
+            System.out.println("Error al consultar usuarios.");
         }
 
         return usuarios;
     }
 
-    /**
-     * Actualiza un usuario existente.
-     */
     public boolean actualizarUsuario(Usuario usuario) {
 
-        String sql = """
-                UPDATE usuarios
-                SET nombre = ?,
-                    correo = ?,
-                    contrasena = ?,
-                    tipo_usuario = ?
-                WHERE id = ?
-                """;
+        if (usuario == null) {
+            return false;
+        }
+
+        boolean cambiarContrasena =
+                usuario.getContrasena() != null
+                && !usuario.getContrasena().isBlank();
+
+        String sql;
+
+        if (cambiarContrasena) {
+            sql = """
+                    UPDATE usuarios
+                    SET nombre = ?,
+                        correo = ?,
+                        contrasena = ?,
+                        tipo_usuario = ?
+                    WHERE id = ?
+                    """;
+        } else {
+            sql = """
+                    UPDATE usuarios
+                    SET nombre = ?,
+                        correo = ?,
+                        tipo_usuario = ?
+                    WHERE id = ?
+                    """;
+        }
 
         try (Connection conexion = ConexionBD.conectar();
-             PreparedStatement sentencia =
-                     conexion.prepareStatement(sql)) {
+             PreparedStatement sentencia = conexion.prepareStatement(sql)) {
 
             sentencia.setString(1, usuario.getNombre());
             sentencia.setString(2, usuario.getCorreo());
-            sentencia.setString(3, usuario.getContrasena());
-            sentencia.setString(4, usuario.getTipoUsuario());
-            sentencia.setInt(5, usuario.getId());
 
-            int filas = sentencia.executeUpdate();
+            if (cambiarContrasena) {
+                sentencia.setString(
+                        3,
+                        ProtectorContrasenas.generarHash(
+                                usuario.getContrasena()
+                        )
+                );
+                sentencia.setString(4, usuario.getTipoUsuario());
+                sentencia.setInt(5, usuario.getId());
+            } else {
+                sentencia.setString(3, usuario.getTipoUsuario());
+                sentencia.setInt(4, usuario.getId());
+            }
 
-            return filas > 0;
+            return sentencia.executeUpdate() > 0;
 
         } catch (SQLException e) {
-
-            System.out.println(
-                    "Error al actualizar usuario: "
-                            + e.getMessage()
-            );
-
+            System.out.println("Error al actualizar usuario.");
             return false;
         }
     }
 
-    /**
-     * Elimina un usuario.
-     */
     public boolean eliminarUsuario(int id) {
 
-        String sql = """
-                DELETE FROM usuarios
-                WHERE id = ?
-                """;
+        String sql = "DELETE FROM usuarios WHERE id = ?";
 
         try (Connection conexion = ConexionBD.conectar();
-             PreparedStatement sentencia =
-                     conexion.prepareStatement(sql)) {
+             PreparedStatement sentencia = conexion.prepareStatement(sql)) {
 
             sentencia.setInt(1, id);
-
-            int filas = sentencia.executeUpdate();
-
-            return filas > 0;
+            return sentencia.executeUpdate() > 0;
 
         } catch (SQLException e) {
-
-            System.out.println(
-                    "Error al eliminar usuario: "
-                            + e.getMessage()
-            );
-
+            System.out.println("Error al eliminar usuario.");
             return false;
         }
     }
 
-    /**
-     * Valida las credenciales de inicio de sesión.
-     */
-    public Usuario validarLogin(
-            String correo,
-            String contrasena) {
+    public Usuario validarLogin(String correo, String contrasena) {
+
+        if (correo == null || contrasena == null) {
+            return null;
+        }
 
         String sql = """
-                SELECT id,
-                       nombre,
-                       correo,
-                       contrasena,
-                       tipo_usuario
+                SELECT id, nombre, correo, contrasena, tipo_usuario
                 FROM usuarios
                 WHERE correo = ?
-                AND contrasena = ?
                 """;
 
         try (Connection conexion = ConexionBD.conectar();
-             PreparedStatement sentencia =
-                     conexion.prepareStatement(sql)) {
+             PreparedStatement sentencia = conexion.prepareStatement(sql)) {
 
             sentencia.setString(1, correo);
-            sentencia.setString(2, contrasena);
 
-            try (ResultSet resultado =
-                         sentencia.executeQuery()) {
+            try (ResultSet resultado = sentencia.executeQuery()) {
 
-                if (resultado.next()) {
+                if (!resultado.next()) {
+                    return null;
+                }
 
-                    return new Usuario(
-                            resultado.getInt("id"),
-                            resultado.getString("nombre"),
-                            resultado.getString("correo"),
-                            resultado.getString("contrasena"),
-                            resultado.getString("tipo_usuario")
+                String almacenada = resultado.getString("contrasena");
+
+                boolean valida;
+
+                if (ProtectorContrasenas.esHashProtegido(almacenada)) {
+                    valida = ProtectorContrasenas.verificar(
+                            contrasena, almacenada
+                    );
+                } else {
+                    valida = MessageDigest.isEqual(
+                            contrasena.getBytes(StandardCharsets.UTF_8),
+                            almacenada.getBytes(StandardCharsets.UTF_8)
                     );
                 }
+
+                if (!valida) {
+                    return null;
+                }
+
+                int id = resultado.getInt("id");
+
+                if (!ProtectorContrasenas.esHashProtegido(almacenada)) {
+                    migrarContrasenaAntigua(
+                            conexion, id, almacenada, contrasena
+                    );
+                }
+
+                return new Usuario(
+                        id,
+                        resultado.getString("nombre"),
+                        resultado.getString("correo"),
+                        null,
+                        resultado.getString("tipo_usuario")
+                );
             }
 
         } catch (SQLException e) {
-
-            System.out.println(
-                    "Error al validar login: "
-                            + e.getMessage()
-            );
+            System.out.println("Error al validar el inicio de sesión.");
+            return null;
         }
+    }
 
-        return null;
+    private void migrarContrasenaAntigua(
+            Connection conexion,
+            int id,
+            String anterior,
+            String nueva) throws SQLException {
+
+        String hash = ProtectorContrasenas.generarHash(nueva);
+
+        String sql = """
+                UPDATE usuarios
+                SET contrasena = ?
+                WHERE id = ?
+                AND contrasena = ?
+                """;
+
+        try (PreparedStatement sentencia = conexion.prepareStatement(sql)) {
+            sentencia.setString(1, hash);
+            sentencia.setInt(2, id);
+            sentencia.setString(3, anterior);
+            sentencia.executeUpdate();
+        }
     }
 }

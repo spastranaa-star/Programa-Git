@@ -8,6 +8,7 @@ import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
+import jakarta.servlet.http.HttpSession;
 
 import java.io.IOException;
 import java.util.List;
@@ -28,16 +29,29 @@ public class HistorialServlet extends HttpServlet {
             HttpServletResponse response)
             throws ServletException, IOException {
 
-        String idParametro = request.getParameter("idUsuario");
+        HttpSession sesion = request.getSession(false);
 
-        if (idParametro == null || idParametro.isBlank()) {
-            response.sendRedirect(
-                    request.getContextPath() + "/panel-paciente.jsp"
+        if (sesion == null || sesion.getAttribute("usuarioId") == null) {
+            response.sendError(
+                    HttpServletResponse.SC_UNAUTHORIZED,
+                    "Debes iniciar sesión para consultar tu historial."
             );
             return;
         }
 
-        int idUsuario = Integer.parseInt(idParametro);
+        int idUsuario;
+
+        try {
+            idUsuario = Integer.parseInt(
+                    String.valueOf(sesion.getAttribute("usuarioId"))
+            );
+        } catch (NumberFormatException e) {
+            response.sendError(
+                    HttpServletResponse.SC_UNAUTHORIZED,
+                    "La sesión no es válida."
+            );
+            return;
+        }
 
         List<Consulta> consultas =
                 consultaDAO.listarPorUsuario(idUsuario);

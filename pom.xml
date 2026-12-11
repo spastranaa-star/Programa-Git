@@ -95,7 +95,7 @@
                 <configuration>
 
                     <container>
-                        <containerId>jetty11x</containerId>
+                        <containerId>jetty12x</containerId>
                     </container>
 
                     <configuration>
@@ -103,6 +103,8 @@
 
                         <properties>
                             <cargo.servlet.port>8080</cargo.servlet.port>
+                            <cargo.jetty.deployer.ee.version>ee10</cargo.jetty.deployer.ee.version>
+                            <cargo.jetty.modules>server,ext,http,ee10-annotations,ee10-plus,ee10-jsp,ee10-deploy</cargo.jetty.modules>
                         </properties>
 
                     </configuration>

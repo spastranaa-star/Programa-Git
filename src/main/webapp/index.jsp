@@ -136,49 +136,19 @@
             id="contrasena"
             name="contrasena"
             required
-            maxlength="255"
+            maxlength="128"
             placeholder="Crea una contraseña"
         >
 
-
-
-        <label for="tipoUsuario">
-
-            Tipo de usuario
-
-        </label>
-
-        <select
-            id="tipoUsuario"
-            name="tipoUsuario"
-            required
-        >
-
-            <option value="">
-
-                Seleccione una opción
-
-            </option>
-
-            <option value="Paciente">
-
-                Paciente
-
-            </option>
-
-            <option value="Medico">
-
-                Médico
-
-            </option>
-
-            <option value="Administrador">
-
-                Administrador
-
-            </option>
-
+        <label for="tipoUsuario">Tipo de cuenta:</label>
+        <select id="tipoUsuario" name="tipoUsuario" required>
+            <option value="Paciente">Paciente</option>
+            <option value="Medico">Medico (requiere aprobacion)</option>
         </select>
+
+
+
+
 
 
 
@@ -211,27 +181,6 @@
 
 
 
-    <form
-        action="${pageContext.request.contextPath}/usuarios"
-        method="get"
-    >
-
-        <input
-            type="hidden"
-            name="accion"
-            value="listar"
-        >
-
-        <button
-            type="submit"
-            class="btn btn-secondary"
-        >
-
-            Ver usuarios registrados
-
-        </button>
-
-    </form>
 
 
 </div>
